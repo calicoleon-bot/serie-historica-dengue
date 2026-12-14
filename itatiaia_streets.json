@@ -1,0 +1,835 @@
+﻿{
+    "RUA MARIA RITA NOVELINO|VILA PINHEIRO":  {
+                                                  "bairro":  "VILA PINHEIRO",
+                                                  "lng":  -44.572177,
+                                                  "lat":  -22.483235,
+                                                  "source":  "osm",
+                                                  "rua":  "RUA MARIA RITA NOVELINO"
+                                              },
+    "RUA MARIA RITA NOVELINO":  {
+                                    "bairro":  "VILA PINHEIRO",
+                                    "lng":  -44.572177,
+                                    "lat":  -22.483235,
+                                    "source":  "osm",
+                                    "rua":  "RUA MARIA RITA NOVELINO"
+                                },
+    "RUA DOS OPERARIOS|PENEDO":  {
+                                     "bairro":  "PENEDO",
+                                     "lng":  -44.524819,
+                                     "lat":  -22.443763,
+                                     "source":  "grid",
+                                     "rua":  "RUA DOS OPERARIOS"
+                                 },
+    "RUA DOS OPERARIOS":  {
+                              "bairro":  "PENEDO",
+                              "lng":  -44.524819,
+                              "lat":  -22.443763,
+                              "source":  "grid",
+                              "rua":  "RUA DOS OPERARIOS"
+                          },
+    "RUA BARAO DE MAUA|CAMPO ALEGRE":  {
+                                           "bairro":  "CAMPO ALEGRE",
+                                           "lng":  -44.572205,
+                                           "lat":  -22.488516,
+                                           "source":  "osm",
+                                           "rua":  "RUA BARAO DE MAUA"
+                                       },
+    "RUA BARAO DE MAUA":  {
+                              "bairro":  "CAMPO ALEGRE",
+                              "lng":  -44.572205,
+                              "lat":  -22.488516,
+                              "source":  "osm",
+                              "rua":  "RUA BARAO DE MAUA"
+                          },
+    "RUA CANTO VERDE|PENEDO":  {
+                                   "bairro":  "PENEDO",
+                                   "lng":  -44.527327,
+                                   "lat":  -22.441048,
+                                   "source":  "grid",
+                                   "rua":  "RUA CANTO VERDE"
+                               },
+    "RUA CANTO VERDE":  {
+                            "bairro":  "PENEDO",
+                            "lng":  -44.527327,
+                            "lat":  -22.441048,
+                            "source":  "grid",
+                            "rua":  "RUA CANTO VERDE"
+                        },
+    "RUA ONDINA MACEDO|CENTRO":  {
+                                     "bairro":  "CENTRO",
+                                     "lng":  -44.564081,
+                                     "lat":  -22.493671,
+                                     "source":  "grid",
+                                     "rua":  "RUA ONDINA MACEDO"
+                                 },
+    "RUA ONDINA MACEDO":  {
+                              "bairro":  "CENTRO",
+                              "lng":  -44.564081,
+                              "lat":  -22.493671,
+                              "source":  "grid",
+                              "rua":  "RUA ONDINA MACEDO"
+                          },
+    "AVENIDA DOS IPES|VILA PINHEIRO":  {
+                                           "bairro":  "VILA PINHEIRO",
+                                           "lng":  -44.569527,
+                                           "lat":  -22.486673,
+                                           "source":  "grid",
+                                           "rua":  "AVENIDA DOS IPES"
+                                       },
+    "AVENIDA DOS IPES":  {
+                             "bairro":  "VILA PINHEIRO",
+                             "lng":  -44.569527,
+                             "lat":  -22.486673,
+                             "source":  "grid",
+                             "rua":  "AVENIDA DOS IPES"
+                         },
+    "RUA ESMERALDA|VILA MAGNOLIA":  {
+                                        "bairro":  "VILA MAGNOLIA",
+                                        "lng":  -44.568019,
+                                        "lat":  -22.497941,
+                                        "source":  "osm",
+                                        "rua":  "RUA ESMERALDA"
+                                    },
+    "RUA ESMERALDA":  {
+                          "bairro":  "VILA MAGNOLIA",
+                          "lng":  -44.568019,
+                          "lat":  -22.497941,
+                          "source":  "osm",
+                          "rua":  "RUA ESMERALDA"
+                      },
+    "VALE DOS REIS|PENEDO":  {
+                                 "bairro":  "PENEDO",
+                                 "lng":  -44.492804,
+                                 "lat":  -22.460943,
+                                 "source":  "osm",
+                                 "rua":  "VALE DOS REIS"
+                             },
+    "VALE DOS REIS":  {
+                          "bairro":  "PENEDO",
+                          "lng":  -44.492804,
+                          "lat":  -22.460943,
+                          "source":  "osm",
+                          "rua":  "VALE DOS REIS"
+                      },
+    "RUA JULIANA CAMPOS NEVES|VILA ESPERANCA":  {
+                                                    "bairro":  "VILA ESPERANÇA",
+                                                    "lng":  -44.566213,
+                                                    "lat":  -22.496676,
+                                                    "source":  "osm",
+                                                    "rua":  "RUA JULIANA CAMPOS NEVES"
+                                                },
+    "RUA JULIANA CAMPOS NEVES":  {
+                                     "bairro":  "VILA ESPERANÇA",
+                                     "lng":  -44.566213,
+                                     "lat":  -22.496676,
+                                     "source":  "osm",
+                                     "rua":  "RUA JULIANA CAMPOS NEVES"
+                                 },
+    "RUA 24|NOVA CONQUISTA":  {
+                                  "bairro":  "NOVA CONQUISTA",
+                                  "lng":  -44.574369,
+                                  "lat":  -22.493349,
+                                  "source":  "osm",
+                                  "rua":  "RUA 24"
+                              },
+    "RUA 24":  {
+                   "bairro":  "NOVA CONQUISTA",
+                   "lng":  -44.574369,
+                   "lat":  -22.493349,
+                   "source":  "osm",
+                   "rua":  "RUA 24"
+               },
+    "RUA GEORGETA MARINS MOTTA|VILA ODETE":  {
+                                                 "bairro":  "VILA ODETE",
+                                                 "lng":  -44.571144,
+                                                 "lat":  -22.497879,
+                                                 "source":  "grid",
+                                                 "rua":  "RUA GEORGETA MARINS MOTTA"
+                                             },
+    "RUA GEORGETA MARINS MOTTA":  {
+                                      "bairro":  "VILA ODETE",
+                                      "lng":  -44.571144,
+                                      "lat":  -22.497879,
+                                      "source":  "grid",
+                                      "rua":  "RUA GEORGETA MARINS MOTTA"
+                                  },
+    "RUA JOSE FERREIRA|PENEDO":  {
+                                     "bairro":  "PENEDO",
+                                     "lng":  -44.52824,
+                                     "lat":  -22.437943,
+                                     "source":  "grid",
+                                     "rua":  "RUA JOSE FERREIRA"
+                                 },
+    "RUA JOSE FERREIRA":  {
+                              "bairro":  "PENEDO",
+                              "lng":  -44.52824,
+                              "lat":  -22.437943,
+                              "source":  "grid",
+                              "rua":  "RUA JOSE FERREIRA"
+                          },
+    "CENTRO|MARINGA":  {
+                           "bairro":  "MARINGA",
+                           "lng":  -44.563248,
+                           "lat":  -22.496735,
+                           "source":  "osm",
+                           "rua":  "CENTRO"
+                       },
+    "CENTRO":  {
+                   "bairro":  "MARINGA",
+                   "lng":  -44.563248,
+                   "lat":  -22.496735,
+                   "source":  "osm",
+                   "rua":  "CENTRO"
+               },
+    "RUA 3|NOVA CONQUISTA":  {
+                                 "bairro":  "NOVA CONQUISTA",
+                                 "lng":  -44.574369,
+                                 "lat":  -22.493349,
+                                 "source":  "osm",
+                                 "rua":  "RUA 3"
+                             },
+    "RUA 3":  {
+                  "bairro":  "NOVA CONQUISTA",
+                  "lng":  -44.574369,
+                  "lat":  -22.493349,
+                  "source":  "osm",
+                  "rua":  "RUA 3"
+              },
+    "AVENIDA COUNTRY CLUB|CAMPO ALEGRE":  {
+                                              "bairro":  "CAMPO ALEGRE",
+                                              "lng":  -44.573466,
+                                              "lat":  -22.48985,
+                                              "source":  "osm",
+                                              "rua":  "AVENIDA COUNTRY CLUB"
+                                          },
+    "AVENIDA COUNTRY CLUB":  {
+                                 "bairro":  "CAMPO ALEGRE",
+                                 "lng":  -44.573466,
+                                 "lat":  -22.48985,
+                                 "source":  "osm",
+                                 "rua":  "AVENIDA COUNTRY CLUB"
+                             },
+    "RUA NAIR OLIVEIRA DA SILVA|CENTRO":  {
+                                              "bairro":  "CENTRO",
+                                              "lng":  -44.562641,
+                                              "lat":  -22.497601,
+                                              "source":  "grid",
+                                              "rua":  "RUA NAIR OLIVEIRA DA SILVA"
+                                          },
+    "RUA NAIR OLIVEIRA DA SILVA":  {
+                                       "bairro":  "CENTRO",
+                                       "lng":  -44.562641,
+                                       "lat":  -22.497601,
+                                       "source":  "grid",
+                                       "rua":  "RUA NAIR OLIVEIRA DA SILVA"
+                                   },
+    "AVENIDA LAURO MENDES BERNARDES|JARDIM ITATIAIA":  {
+                                                           "bairro":  "JARDIM ITATIAIA",
+                                                           "lng":  -44.563077,
+                                                           "lat":  -22.486862,
+                                                           "source":  "osm",
+                                                           "rua":  "AVENIDA LAURO MENDES BERNARDES"
+                                                       },
+    "AVENIDA LAURO MENDES BERNARDES":  {
+                                           "bairro":  "JARDIM ITATIAIA",
+                                           "lng":  -44.563077,
+                                           "lat":  -22.486862,
+                                           "source":  "osm",
+                                           "rua":  "AVENIDA LAURO MENDES BERNARDES"
+                                       },
+    "VALDEMAR BERNARDES|JARDIM PAINEIRAS":  {
+                                                "bairro":  "JARDIM PAINEIRAS",
+                                                "lng":  -44.565478,
+                                                "lat":  -22.506751,
+                                                "source":  "grid",
+                                                "rua":  "VALDEMAR BERNARDES"
+                                            },
+    "VALDEMAR BERNARDES":  {
+                               "bairro":  "JARDIM PAINEIRAS",
+                               "lng":  -44.565478,
+                               "lat":  -22.506751,
+                               "source":  "grid",
+                               "rua":  "VALDEMAR BERNARDES"
+                           },
+    "RUA 10|JARDIM ITATIAIA":  {
+                                   "bairro":  "JARDIM ITATIAIA",
+                                   "lng":  -44.560224,
+                                   "lat":  -22.486916,
+                                   "source":  "osm",
+                                   "rua":  "RUA 10"
+                               },
+    "RUA 10":  {
+                   "bairro":  "JARDIM ITATIAIA",
+                   "lng":  -44.560224,
+                   "lat":  -22.486916,
+                   "source":  "osm",
+                   "rua":  "RUA 10"
+               },
+    "RUA EUPIDIO TAUMATURGO|VILA ODETE":  {
+                                              "bairro":  "VILA ODETE",
+                                              "lng":  -44.567809,
+                                              "lat":  -22.499904,
+                                              "source":  "grid",
+                                              "rua":  "RUA EUPIDIO TAUMATURGO"
+                                          },
+    "RUA EUPIDIO TAUMATURGO":  {
+                                   "bairro":  "VILA ODETE",
+                                   "lng":  -44.567809,
+                                   "lat":  -22.499904,
+                                   "source":  "grid",
+                                   "rua":  "RUA EUPIDIO TAUMATURGO"
+                               },
+    "RUA 3|JARDIM ITATIAIA":  {
+                                  "bairro":  "JARDIM ITATIAIA",
+                                  "lng":  -44.560278,
+                                  "lat":  -22.502655,
+                                  "source":  "grid",
+                                  "rua":  "RUA 3"
+                              },
+    "RUA 9|JARDIM ITATIAIA":  {
+                                  "bairro":  "JARDIM ITATIAIA",
+                                  "lng":  -44.560383,
+                                  "lat":  -22.50271,
+                                  "source":  "grid",
+                                  "rua":  "RUA 9"
+                              },
+    "RUA 9":  {
+                  "bairro":  "JARDIM ITATIAIA",
+                  "lng":  -44.560383,
+                  "lat":  -22.50271,
+                  "source":  "grid",
+                  "rua":  "RUA 9"
+              },
+    "RUA 2|JARDIM ITATIAIA":  {
+                                  "bairro":  "JARDIM ITATIAIA",
+                                  "lng":  -44.56026,
+                                  "lat":  -22.502647,
+                                  "source":  "grid",
+                                  "rua":  "RUA 2"
+                              },
+    "RUA 2":  {
+                  "bairro":  "JARDIM ITATIAIA",
+                  "lng":  -44.56026,
+                  "lat":  -22.502647,
+                  "source":  "grid",
+                  "rua":  "RUA 2"
+              },
+    "RUA PAINEIRAS|VILA PINHEIRO":  {
+                                        "bairro":  "VILA PINHEIRO",
+                                        "lng":  -44.570521,
+                                        "lat":  -22.490534,
+                                        "source":  "grid",
+                                        "rua":  "RUA PAINEIRAS"
+                                    },
+    "RUA PAINEIRAS":  {
+                          "bairro":  "VILA PINHEIRO",
+                          "lng":  -44.570521,
+                          "lat":  -22.490534,
+                          "source":  "grid",
+                          "rua":  "RUA PAINEIRAS"
+                      },
+    "RUA A|PENEDO":  {
+                         "bairro":  "PENEDO",
+                         "lng":  -44.527918,
+                         "lat":  -22.440709,
+                         "source":  "grid",
+                         "rua":  "RUA A"
+                     },
+    "RUA A":  {
+                  "bairro":  "PENEDO",
+                  "lng":  -44.527918,
+                  "lat":  -22.440709,
+                  "source":  "grid",
+                  "rua":  "RUA A"
+              },
+    "RUA ROBERTO COTRIM|CAMPO ALEGRE":  {
+                                            "bairro":  "CAMPO ALEGRE",
+                                            "lng":  -44.575712,
+                                            "lat":  -22.488723,
+                                            "source":  "grid",
+                                            "rua":  "RUA ROBERTO COTRIM"
+                                        },
+    "RUA ROBERTO COTRIM":  {
+                               "bairro":  "CAMPO ALEGRE",
+                               "lng":  -44.575712,
+                               "lat":  -22.488723,
+                               "source":  "grid",
+                               "rua":  "RUA ROBERTO COTRIM"
+                           },
+    "AVENIDA DOS ILHEUS|MARECHAL JARDIM":  {
+                                               "bairro":  "MARECHAL JARDIM",
+                                               "lng":  -44.549937,
+                                               "lat":  -22.481016,
+                                               "source":  "grid",
+                                               "rua":  "AVENIDA DOS ILHEUS"
+                                           },
+    "AVENIDA DOS ILHEUS":  {
+                               "bairro":  "MARECHAL JARDIM",
+                               "lng":  -44.549937,
+                               "lat":  -22.481016,
+                               "source":  "grid",
+                               "rua":  "AVENIDA DOS ILHEUS"
+                           },
+    "RUA VIGNOLIA|JARDIM MARTINELLI":  {
+                                           "bairro":  "JARDIM MARTINELLI",
+                                           "lng":  -44.536137,
+                                           "lat":  -22.45036,
+                                           "source":  "grid",
+                                           "rua":  "RUA VIGNOLIA"
+                                       },
+    "RUA VIGNOLIA":  {
+                         "bairro":  "JARDIM MARTINELLI",
+                         "lng":  -44.536137,
+                         "lat":  -22.45036,
+                         "source":  "grid",
+                         "rua":  "RUA VIGNOLIA"
+                     },
+    "RUA 14|NOVA CONQUISTA":  {
+                                  "bairro":  "NOVA CONQUISTA",
+                                  "lng":  -44.586301,
+                                  "lat":  -22.488313,
+                                  "source":  "grid",
+                                  "rua":  "RUA 14"
+                              },
+    "RUA 14":  {
+                   "bairro":  "NOVA CONQUISTA",
+                   "lng":  -44.586301,
+                   "lat":  -22.488313,
+                   "source":  "grid",
+                   "rua":  "RUA 14"
+               },
+    "RUA ALAMEDA DOS SABIAS|PENEDO":  {
+                                          "bairro":  "PENEDO",
+                                          "lng":  -44.53059,
+                                          "lat":  -22.442299,
+                                          "source":  "grid",
+                                          "rua":  "RUA ALAMEDA DOS SABIAS"
+                                      },
+    "RUA ALAMEDA DOS SABIAS":  {
+                                   "bairro":  "PENEDO",
+                                   "lng":  -44.53059,
+                                   "lat":  -22.442299,
+                                   "source":  "grid",
+                                   "rua":  "RUA ALAMEDA DOS SABIAS"
+                               },
+    "RUA DAS MARGARIDAS|VILA FLORIDA":  {
+                                            "bairro":  "VILA FLORIDA",
+                                            "lng":  -44.545313,
+                                            "lat":  -22.470467,
+                                            "source":  "grid",
+                                            "rua":  "RUA DAS MARGARIDAS"
+                                        },
+    "RUA DAS MARGARIDAS":  {
+                               "bairro":  "VILA FLORIDA",
+                               "lng":  -44.545313,
+                               "lat":  -22.470467,
+                               "source":  "grid",
+                               "rua":  "RUA DAS MARGARIDAS"
+                           },
+    "AVENIDA DAS MANGUEIRAS|PENEDO":  {
+                                          "bairro":  "PENEDO",
+                                          "lng":  -44.526584,
+                                          "lat":  -22.442587,
+                                          "source":  "grid",
+                                          "rua":  "AVENIDA DAS MANGUEIRAS"
+                                      },
+    "AVENIDA DAS MANGUEIRAS":  {
+                                   "bairro":  "PENEDO",
+                                   "lng":  -44.526584,
+                                   "lat":  -22.442587,
+                                   "source":  "grid",
+                                   "rua":  "AVENIDA DAS MANGUEIRAS"
+                               },
+    "RUA SAO JORGE|CAMPO ALEGRE":  {
+                                       "bairro":  "CAMPO ALEGRE",
+                                       "lng":  -44.578524,
+                                       "lat":  -22.492234,
+                                       "source":  "grid",
+                                       "rua":  "RUA SAO JORGE"
+                                   },
+    "RUA SAO JORGE":  {
+                          "bairro":  "CAMPO ALEGRE",
+                          "lng":  -44.578524,
+                          "lat":  -22.492234,
+                          "source":  "grid",
+                          "rua":  "RUA SAO JORGE"
+                      },
+    "RUA SAO JOSE|CENTRO":  {
+                                "bairro":  "CENTRO",
+                                "lng":  -44.562975,
+                                "lat":  -22.492522,
+                                "source":  "grid",
+                                "rua":  "RUA SAO JOSE"
+                            },
+    "RUA SAO JOSE":  {
+                         "bairro":  "CENTRO",
+                         "lng":  -44.562975,
+                         "lat":  -22.492522,
+                         "source":  "grid",
+                         "rua":  "RUA SAO JOSE"
+                     },
+    "RUA LUCIO MENDES BERNARDES|JARDIM ITATIAIA":  {
+                                                       "bairro":  "JARDIM ITATIAIA",
+                                                       "lng":  -44.555718,
+                                                       "lat":  -22.501516,
+                                                       "source":  "grid",
+                                                       "rua":  "RUA LUCIO MENDES BERNARDES"
+                                                   },
+    "RUA LUCIO MENDES BERNARDES":  {
+                                       "bairro":  "JARDIM ITATIAIA",
+                                       "lng":  -44.555718,
+                                       "lat":  -22.501516,
+                                       "source":  "grid",
+                                       "rua":  "RUA LUCIO MENDES BERNARDES"
+                                   },
+    "RUA 44|JARDIM ITATIAIA":  {
+                                   "bairro":  "JARDIM ITATIAIA",
+                                   "lng":  -44.560509,
+                                   "lat":  -22.503988,
+                                   "source":  "grid",
+                                   "rua":  "RUA 44"
+                               },
+    "RUA 44":  {
+                   "bairro":  "JARDIM ITATIAIA",
+                   "lng":  -44.560509,
+                   "lat":  -22.503988,
+                   "source":  "grid",
+                   "rua":  "RUA 44"
+               },
+    "RUA CAPITAO EDUARDO AUGUSTO DA SILVA|JARDIM PAINEIRAS":  {
+                                                                  "bairro":  "JARDIM PAINEIRAS",
+                                                                  "lng":  -44.561177,
+                                                                  "lat":  -22.503152,
+                                                                  "source":  "grid",
+                                                                  "rua":  "RUA CAPITAO EDUARDO AUGUSTO DA SILVA"
+                                                              },
+    "RUA CAPITAO EDUARDO AUGUSTO DA SILVA":  {
+                                                 "bairro":  "JARDIM PAINEIRAS",
+                                                 "lng":  -44.561177,
+                                                 "lat":  -22.503152,
+                                                 "source":  "grid",
+                                                 "rua":  "RUA CAPITAO EDUARDO AUGUSTO DA SILVA"
+                                             },
+    "RUA BOM JESUS DE SANTANA|VILA MAGNOLIA":  {
+                                                   "bairro":  "VILA MAGNOLIA",
+                                                   "lng":  -44.570395,
+                                                   "lat":  -22.500337,
+                                                   "source":  "grid",
+                                                   "rua":  "RUA BOM JESUS DE SANTANA"
+                                               },
+    "RUA BOM JESUS DE SANTANA":  {
+                                     "bairro":  "VILA MAGNOLIA",
+                                     "lng":  -44.570395,
+                                     "lat":  -22.500337,
+                                     "source":  "grid",
+                                     "rua":  "RUA BOM JESUS DE SANTANA"
+                                 },
+    "RUA EDGAR BERNARDES|VILA PINHEIRO":  {
+                                              "bairro":  "VILA PINHEIRO",
+                                              "lng":  -44.57074,
+                                              "lat":  -22.485943,
+                                              "source":  "grid",
+                                              "rua":  "RUA EDGAR BERNARDES"
+                                          },
+    "RUA EDGAR BERNARDES":  {
+                                "bairro":  "VILA PINHEIRO",
+                                "lng":  -44.57074,
+                                "lat":  -22.485943,
+                                "source":  "grid",
+                                "rua":  "RUA EDGAR BERNARDES"
+                            },
+    "RUA DA HARMONIA|PENEDO":  {
+                                   "bairro":  "PENEDO",
+                                   "lng":  -44.525303,
+                                   "lat":  -22.441681,
+                                   "source":  "grid",
+                                   "rua":  "RUA DA HARMONIA"
+                               },
+    "RUA DA HARMONIA":  {
+                            "bairro":  "PENEDO",
+                            "lng":  -44.525303,
+                            "lat":  -22.441681,
+                            "source":  "grid",
+                            "rua":  "RUA DA HARMONIA"
+                        },
+    "RUA OTACILIO JOSE DA SILVA|JARDIM PAINEIRAS":  {
+                                                        "bairro":  "JARDIM PAINEIRAS",
+                                                        "lng":  -44.562663,
+                                                        "lat":  -22.506253,
+                                                        "source":  "grid",
+                                                        "rua":  "RUA OTACILIO JOSE DA SILVA"
+                                                    },
+    "RUA OTACILIO JOSE DA SILVA":  {
+                                       "bairro":  "JARDIM PAINEIRAS",
+                                       "lng":  -44.562663,
+                                       "lat":  -22.506253,
+                                       "source":  "grid",
+                                       "rua":  "RUA OTACILIO JOSE DA SILVA"
+                                   },
+    "RUA CAPITAO EDUARDO|JARDIM PAINEIRAS":  {
+                                                 "bairro":  "JARDIM PAINEIRAS",
+                                                 "lng":  -44.559966,
+                                                 "lat":  -22.50597,
+                                                 "source":  "grid",
+                                                 "rua":  "RUA CAPITAO EDUARDO"
+                                             },
+    "RUA CAPITAO EDUARDO":  {
+                                "bairro":  "JARDIM PAINEIRAS",
+                                "lng":  -44.559966,
+                                "lat":  -22.50597,
+                                "source":  "grid",
+                                "rua":  "RUA CAPITAO EDUARDO"
+                            },
+    "RUA PEREIRA BARRETO|CENTRO":  {
+                                       "bairro":  "CENTRO",
+                                       "lng":  -44.561446,
+                                       "lat":  -22.496606,
+                                       "source":  "grid",
+                                       "rua":  "RUA PEREIRA BARRETO"
+                                   },
+    "RUA PEREIRA BARRETO":  {
+                                "bairro":  "CENTRO",
+                                "lng":  -44.561446,
+                                "lat":  -22.496606,
+                                "source":  "grid",
+                                "rua":  "RUA PEREIRA BARRETO"
+                            },
+    "AVENIDA DOS EXPEDICIONARIOS|VILA PARAISO":  {
+                                                     "bairro":  "VILA PARAISO",
+                                                     "lng":  -44.553038,
+                                                     "lat":  -22.485618,
+                                                     "source":  "grid",
+                                                     "rua":  "AVENIDA DOS EXPEDICIONARIOS"
+                                                 },
+    "AVENIDA DOS EXPEDICIONARIOS":  {
+                                        "bairro":  "VILA PARAISO",
+                                        "lng":  -44.553038,
+                                        "lat":  -22.485618,
+                                        "source":  "grid",
+                                        "rua":  "AVENIDA DOS EXPEDICIONARIOS"
+                                    },
+    "AFRICA I|PENEDO":  {
+                            "bairro":  "PENEDO",
+                            "lng":  -44.52461,
+                            "lat":  -22.439933,
+                            "source":  "grid",
+                            "rua":  "AFRICA I"
+                        },
+    "AFRICA I":  {
+                     "bairro":  "PENEDO",
+                     "lng":  -44.52461,
+                     "lat":  -22.439933,
+                     "source":  "grid",
+                     "rua":  "AFRICA I"
+                 },
+    "RUA PROJETADA|PENEDO":  {
+                                 "bairro":  "PENEDO",
+                                 "lng":  -44.52657,
+                                 "lat":  -22.442971,
+                                 "source":  "grid",
+                                 "rua":  "RUA PROJETADA"
+                             },
+    "RUA PROJETADA":  {
+                          "bairro":  "PENEDO",
+                          "lng":  -44.52657,
+                          "lat":  -22.442971,
+                          "source":  "grid",
+                          "rua":  "RUA PROJETADA"
+                      },
+    "RUA 14|JARDIM ITATIAIA":  {
+                                   "bairro":  "JARDIM ITATIAIA",
+                                   "lng":  -44.559701,
+                                   "lat":  -22.502913,
+                                   "source":  "grid",
+                                   "rua":  "RUA 14"
+                               },
+    "RUA CORONEL ALFREDO SODRE|CAMPO ALEGRE":  {
+                                                   "bairro":  "CAMPO ALEGRE",
+                                                   "lng":  -44.576397,
+                                                   "lat":  -22.491923,
+                                                   "source":  "grid",
+                                                   "rua":  "RUA CORONEL ALFREDO SODRE"
+                                               },
+    "RUA CORONEL ALFREDO SODRE":  {
+                                      "bairro":  "CAMPO ALEGRE",
+                                      "lng":  -44.576397,
+                                      "lat":  -22.491923,
+                                      "source":  "grid",
+                                      "rua":  "RUA CORONEL ALFREDO SODRE"
+                                  },
+    "RUA 28|JARDIM ITATIAIA":  {
+                                   "bairro":  "JARDIM ITATIAIA",
+                                   "lng":  -44.560158,
+                                   "lat":  -22.502961,
+                                   "source":  "grid",
+                                   "rua":  "RUA 28"
+                               },
+    "RUA 28":  {
+                   "bairro":  "JARDIM ITATIAIA",
+                   "lng":  -44.560158,
+                   "lat":  -22.502961,
+                   "source":  "grid",
+                   "rua":  "RUA 28"
+               },
+    "RUA OBY LOYOLA|CAMPO ALEGRE":  {
+                                        "bairro":  "CAMPO ALEGRE",
+                                        "lng":  -44.576693,
+                                        "lat":  -22.489431,
+                                        "source":  "grid",
+                                        "rua":  "RUA OBY LOYOLA"
+                                    },
+    "RUA OBY LOYOLA":  {
+                           "bairro":  "CAMPO ALEGRE",
+                           "lng":  -44.576693,
+                           "lat":  -22.489431,
+                           "source":  "grid",
+                           "rua":  "RUA OBY LOYOLA"
+                       },
+    "TRAVESSA SANTOS|PENEDO":  {
+                                   "bairro":  "PENEDO",
+                                   "lng":  -44.52379,
+                                   "lat":  -22.441046,
+                                   "source":  "grid",
+                                   "rua":  "TRAVESSA SANTOS"
+                               },
+    "TRAVESSA SANTOS":  {
+                            "bairro":  "PENEDO",
+                            "lng":  -44.52379,
+                            "lat":  -22.441046,
+                            "source":  "grid",
+                            "rua":  "TRAVESSA SANTOS"
+                        },
+    "AVENIDA PENEDO|PENEDO":  {
+                                  "bairro":  "PENEDO",
+                                  "lng":  -44.527918,
+                                  "lat":  -22.440709,
+                                  "source":  "grid",
+                                  "rua":  "AVENIDA PENEDO"
+                              },
+    "AVENIDA PENEDO":  {
+                           "bairro":  "PENEDO",
+                           "lng":  -44.527918,
+                           "lat":  -22.440709,
+                           "source":  "grid",
+                           "rua":  "AVENIDA PENEDO"
+                       },
+    "RUA 13|JARDIM ITATIAIA":  {
+                                   "bairro":  "JARDIM ITATIAIA",
+                                   "lng":  -44.55969,
+                                   "lat":  -22.502918,
+                                   "source":  "grid",
+                                   "rua":  "RUA 13"
+                               },
+    "RUA 13":  {
+                   "bairro":  "JARDIM ITATIAIA",
+                   "lng":  -44.55969,
+                   "lat":  -22.502918,
+                   "source":  "grid",
+                   "rua":  "RUA 13"
+               },
+    "AVENIDA BRASIL|PENEDO":  {
+                                  "bairro":  "PENEDO",
+                                  "lng":  -44.52781,
+                                  "lat":  -22.441116,
+                                  "source":  "grid",
+                                  "rua":  "AVENIDA BRASIL"
+                              },
+    "AVENIDA BRASIL":  {
+                           "bairro":  "PENEDO",
+                           "lng":  -44.52781,
+                           "lat":  -22.441116,
+                           "source":  "grid",
+                           "rua":  "AVENIDA BRASIL"
+                       },
+    "RUA TIEPOLO|JARDIM MARTINELLI":  {
+                                          "bairro":  "JARDIM MARTINELLI",
+                                          "lng":  -44.53701,
+                                          "lat":  -22.448992,
+                                          "source":  "grid",
+                                          "rua":  "RUA TIEPOLO"
+                                      },
+    "RUA TIEPOLO":  {
+                        "bairro":  "JARDIM MARTINELLI",
+                        "lng":  -44.53701,
+                        "lat":  -22.448992,
+                        "source":  "grid",
+                        "rua":  "RUA TIEPOLO"
+                    },
+    "AVENIDA DOS EXPEDICIONARIOS|CENTRO":  {
+                                               "bairro":  "CENTRO",
+                                               "lng":  -44.562238,
+                                               "lat":  -22.495518,
+                                               "source":  "grid",
+                                               "rua":  "AVENIDA DOS EXPEDICIONARIOS"
+                                           },
+    "ESTRADA DE FURNAS|NOVA CONQUISTA":  {
+                                             "bairro":  "NOVA CONQUISTA",
+                                             "lng":  -44.584172,
+                                             "lat":  -22.490898,
+                                             "source":  "grid",
+                                             "rua":  "ESTRADA DE FURNAS"
+                                         },
+    "ESTRADA DE FURNAS":  {
+                              "bairro":  "NOVA CONQUISTA",
+                              "lng":  -44.584172,
+                              "lat":  -22.490898,
+                              "source":  "grid",
+                              "rua":  "ESTRADA DE FURNAS"
+                          },
+    "JAMBEIRO I|PENEDO":  {
+                              "bairro":  "PENEDO",
+                              "lng":  -44.523956,
+                              "lat":  -22.4394,
+                              "source":  "grid",
+                              "rua":  "JAMBEIRO I"
+                          },
+    "JAMBEIRO I":  {
+                       "bairro":  "PENEDO",
+                       "lng":  -44.523956,
+                       "lat":  -22.4394,
+                       "source":  "grid",
+                       "rua":  "JAMBEIRO I"
+                   },
+    "AVENIDA FINLANDIA|PENEDO":  {
+                                     "bairro":  "PENEDO",
+                                     "lng":  -44.525645,
+                                     "lat":  -22.441508,
+                                     "source":  "grid",
+                                     "rua":  "AVENIDA FINLANDIA"
+                                 },
+    "AVENIDA FINLANDIA":  {
+                              "bairro":  "PENEDO",
+                              "lng":  -44.525645,
+                              "lat":  -22.441508,
+                              "source":  "grid",
+                              "rua":  "AVENIDA FINLANDIA"
+                          },
+    "RUA BELA VISTA|PENEDO":  {
+                                  "bairro":  "PENEDO",
+                                  "lng":  -44.526659,
+                                  "lat":  -22.440628,
+                                  "source":  "grid",
+                                  "rua":  "RUA BELA VISTA"
+                              },
+    "RUA BELA VISTA":  {
+                           "bairro":  "PENEDO",
+                           "lng":  -44.526659,
+                           "lat":  -22.440628,
+                           "source":  "grid",
+                           "rua":  "RUA BELA VISTA"
+                       },
+    "RUA ROBERTO SILVEIRA|VILA ODETE":  {
+                                            "bairro":  "VILA ODETE",
+                                            "lng":  -44.566756,
+                                            "lat":  -22.502237,
+                                            "source":  "grid",
+                                            "rua":  "RUA ROBERTO SILVEIRA"
+                                        },
+    "RUA ROBERTO SILVEIRA":  {
+                                 "bairro":  "VILA ODETE",
+                                 "lng":  -44.566756,
+                                 "lat":  -22.502237,
+                                 "source":  "grid",
+                                 "rua":  "RUA ROBERTO SILVEIRA"
+                             }
+}

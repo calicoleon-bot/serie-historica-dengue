@@ -1,0 +1,22 @@
+{
+  "name": "dashboard-serie-historica-dengue-itatiaia",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dashboard oficial e em tempo real da Série Histórica de Dengue de Itatiaia/RJ para deploy Vercel.",
+  "scripts": {
+    "dev": "npx serve public",
+    "start": "npx serve public",
+    "build": "echo Build concluido com sucesso!"
+  },
+  "keywords": [
+    "dashboard",
+    "epidemiologia",
+    "dengue",
+    "itatiaia",
+    "vercel",
+    "security",
+    "real-time"
+  ],
+  "author": "Vigilância Epidemiológica de Itatiaia",
+  "license": "UNLICENSED"
+}

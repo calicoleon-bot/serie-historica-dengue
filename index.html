@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#039147">
+    <title>Vigilância Epidemiológica de Itatiaia · Série Histórica Dengue</title>
+    <meta name="description" content="Dashboard epidemiológico oficial em tempo real da Série Histórica de Dengue do Município de Itatiaia - RJ.">
+    
+    <!-- Metatags de Segurança e Anti-Framing no Cliente -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <!-- Google Fonts: Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Bibliotecas de Visualização e Processamento via CDN Segura (Subresource Integrity amigável) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/hammerjs@2.0.8/hammer.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+
+    <!-- Leaflet & Leaflet.markercluster (Georreferenciamento e Mapas) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+    
+    <link rel="stylesheet" href="styles.css?v=202612141135">
+</head>
+<body>
+    <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo</a>
+
+    <div class="app-shell">
+        <!-- CABEÇALHO INSTITUCIONAL -->
+        <header class="masthead" data-od-id="cabecalho-dashboard">
+            <div class="masthead-main">
+                <div>
+                    <div class="brand-line" data-od-id="assinatura-institucional">
+                        <img class="municipal-logo" src="logo_itatiaia.png" alt="Escudo e Logotipo Oficial da Prefeitura Municipal de Itatiaia">
+                        <div class="brand-copy">
+                            <strong>Secretaria Municipal de Saúde</strong>
+                            <span>Vigilância Epidemiológica · Itatiaia/RJ</span>
+                        </div>
+                    </div>
+                    <p class="eyebrow">Painel Técnico · Série Histórica Oficial</p>
+                    <h1 data-od-id="titulo-dashboard">Vigilância Epidemiológica · Série Histórica Dengue</h1>
+                    <p class="hero-lede">Consulte as notificações epidemiológicas de Dengue em Itatiaia, analise a série histórica, curvas temporais, incidência territorial por bairro e desfechos clínicos.</p>
+                </div>
+                <aside class="masthead-aside" aria-label="Informações da edição">
+                    <div>
+                        <div class="edition-number" id="edition-badge">SH</div>
+                        <p class="edition-copy" id="edition-copy">Boletim digital referente à Série Histórica de Dengue com atualização contínua.</p>
+                    </div>
+                    <p class="sync-status" id="sync-status" data-od-id="status-sincronizacao" data-state="loading" aria-live="polite">Conectando à base oficial…</p>
+                </aside>
+            </div>
+            
+            <!-- BARRA DE UTILIDADES E AÇÕES -->
+            <div class="utility-bar" data-od-id="acoes-dashboard">
+                <div class="utility-meta">
+                    <span id="auto-sync-label">Sincronização automática em tempo real a cada 30 segundos</span>
+                </div>
+                <div class="utility-actions">
+                    <button type="button" class="btn btn-secondary" id="refresh-button" data-od-id="acao-sincronizar" onclick="manualRefreshData()">
+                        <span id="refresh-spinner" class="btn-spinner" hidden></span>
+                        <span id="refresh-label">Atualizar dados</span>
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="btn-toggle-relatorio" data-od-id="acao-relatorio-escrito" onclick="toggleRelatorioEscrito()">Gerar relatório escrito</button>
+                    <button type="button" class="btn btn-ghost" data-od-id="acao-imprimir" onclick="window.print()">Imprimir relatório</button>
+                    <button type="button" class="btn btn-secondary" data-od-id="acao-exportar-csv" onclick="exportFilteredCSV()">Exportar CSV Seguro</button>
+                </div>
+            </div>
+
+            <!-- LINKS INSTITUCIONAIS INTEGRADOS -->
+            <div class="header-related-bar" data-od-id="secao-consulte-tambem">
+                <div class="header-related-content">
+                    <strong class="header-related-title">Consulte Também:</strong>
+                    <span class="header-related-desc">Acesse as plataformas integradas de vigilância em saúde de Itatiaia:</span>
+                </div>
+                <div class="header-related-actions">
+                    <a href="https://boletimepidemio2026restaurado3107.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="background:#0a522d; border-color:#0a522d;">Boletim Epidemiológico Geral 2026 &rarr;</a>
+                    <a href="https://itatiaia-epidemio-dant-v1.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-dant-highlight" data-od-id="acao-portal-dant">DANT (Não Transmissíveis) &rarr;</a>
+                    <a href="https://dashboard-vigilancia-ambiental-itat.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-ambiental-highlight" data-od-id="acao-portal-ambiental">Vigilância Ambiental &rarr;</a>
+                </div>
+            </div>
+        </header>
+
+        <main id="conteudo-principal" aria-busy="true">
+            <!-- BANNER DE CARREGAMENTO -->
+            <div class="state-banner" id="loading-state" role="status" aria-live="polite" data-od-id="estado-carregamento">
+                <span class="state-spinner" aria-hidden="true"></span>
+                <div>
+                    <strong>Carregando dados epidemiológicos da Série Histórica</strong>
+                    <p>Conectando de forma segura à base oficial do Google Sheets e processando os registros.</p>
+                </div>
+            </div>
+
+            <!-- PAINEL DE FILTROS ALINHADO -->
+            <section class="panel-section" id="filtros" aria-labelledby="titulo-filtros">
+                <div class="filter-panel" data-od-id="painel-filtros">
+                    <div class="filter-intro">
+                        <h2 id="titulo-filtros">Explore os dados</h2>
+                        <p>Filtre os registros por ano da série histórica, compare múltiplos anos, analise bairros, sexo, classificação e evolução clínica.</p>
+                    </div>
+
+                    <!-- SELETOR DE ANO E MODO COMPARATIVO MULTI-ANO (LARGURA TOTAL E ALINHADO) -->
+                    <div class="year-filter-wrapper" data-od-id="filtro-comparativo-anos">
+                        <div class="year-filter-header">
+                            <label>📅 Ano da Série Histórica (Filtro e Comparação):</label>
+                            <span class="year-filter-hint">Clique em um ano para isolar ou selecione múltiplos anos para ativar a <strong>comparação interanual</strong>.</span>
+                        </div>
+                        <div class="year-pills" id="year-pills-list">
+                            <!-- Preenchido dinamicamente via app.js?v=202612141135 com 2016 a 2026 -->
+                        </div>
+                        <div class="comparative-banner" id="comparative-banner" hidden>
+                            <span>📊 <strong>Modo Comparativo Ativo:</strong> Comparando indicadores e curvas dos anos <span id="comparative-years-label"></span></span>
+                            <span class="comparative-badge-tag">Comparação Interanual</span>
+                        </div>
+                    </div>
+
+                    <!-- GRADE DE FILTROS SECUNDÁRIOS ALINHADA -->
+                    <div class="filter-controls-grid">
+                        <div class="filter-group">
+                            <label for="filter-search">Busca livre</label>
+                            <input type="search" id="filter-search" data-od-id="filtro-busca" placeholder="Digite um bairro ou termo...">
+                        </div>
+                        <div class="filter-group">
+                            <label for="filter-mes">Mês</label>
+                            <select id="filter-mes" data-od-id="filtro-mes"><option value="">Todos os meses</option></select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="filter-bairro">Bairro</label>
+                            <select id="filter-bairro" data-od-id="filtro-bairro"><option value="">Todos os bairros</option></select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="filter-sexo">Sexo</label>
+                            <select id="filter-sexo" data-od-id="filtro-sexo">
+                                <option value="">Todos os sexos</option>
+                                <option value="F">Feminino</option>
+                                <option value="M">Masculino</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="filter-class">Classificação</label>
+                            <select id="filter-class" data-od-id="filtro-classificacao"><option value="">Todas as classificações</option></select>
+                        </div>
+                        <div class="filter-group">
+                            <button type="button" class="btn btn-secondary" data-od-id="acao-limpar-filtros" onclick="resetFilters()">Limpar filtros</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 01 - SÉRIE HISTÓRICA: DIAGRAMA DE CONTROLE DA DENGUE (2016 A 2026) -->
+            <section class="data-section is-priority" id="serie-historica" aria-labelledby="titulo-serie-historica">
+                <div class="section-heading">
+                    <div class="section-heading-copy">
+                        <p class="eyebrow">Série Histórica Oficial · Vigilância em Saúde</p>
+                        <h2 id="titulo-serie-historica">Diagrama de Controle da Dengue em Itatiaia</h2>
+                        <p>Instrumento oficial preconizado pelo Ministério da Saúde e Vigilância Epidemiológica de Itatiaia para detecção precoce de surtos e epidemias. Utiliza a série histórica decenal (2016 a 2026) para estabelecer os limites de alerta, canal endêmico e o limiar epidêmico semanal.</p>
+                    </div>
+                    <span class="section-index" aria-hidden="true">01</span>
+                </div>
+
+                <div class="chart-grid">
+                    <!-- CARD DO DIAGRAMA DE CONTROLE EXPANDIDO (span-12) -->
+                    <article class="chart-card chart-card-feature span-12" data-od-id="grafico-diagrama-controle">
+                        <div class="chart-card-header">
+                            <div>
+                                <div class="chart-card-title">Diagrama de Controle da Dengue (Semanas 01 a 52)</div>
+                                <div class="chart-subtitle" style="font-size: 0.78rem; color: var(--muted); margin-top: 3px;">
+                                    Série Histórica (2016-2026) · Casos Prováveis de Residentes em Itatiaia/RJ (Primeiros Sintomas · Nota Técnica Nº 1/2023 MS)
+                                </div>
+                            </div>
+                            <div class="diagram-controls-header" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                                <span class="zoom-hint-badge">Scroll: zoom nas semanas</span>
+                                <button type="button" class="btn-zoom-reset" id="btn-reset-zoom" onclick="resetDiagramZoom()" title="Retornar para visão completa das semanas">
+                                    Resetar zoom
+                                </button>
+                                <button type="button" class="btn-chart-download" id="btn-download-diagrama" onclick="downloadDiagramaControle()" title="Baixar Diagrama de Controle (PNG)" aria-label="Baixar Diagrama de Controle em PNG">
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                </button>
+                                <span class="chart-badge" style="background:#e8f4ec; color:#039147;">Nota Técnica 1/2023 MS</span>
+                            </div>
+                        </div>
+
+                        <!-- BARRA DE SELEÇÃO MULTI-ANO E MODO DE VISUALIZAÇÃO DO DIAGRAMA -->
+                        <div class="diagram-toolbar">
+                            <div class="diagram-years-selector">
+                                <span class="diagram-toolbar-label">Anos:</span>
+                                <div class="diagram-year-pills" id="diagram-year-pills" role="group" aria-label="Selecionar um ou mais anos para o Diagrama de Controle">
+                                    <!-- Preenchido dinamicamente via app.js?v=202612141135 -->
+                                </div>
+                            </div>
+                            <div class="diagram-mode-selector">
+                                <span class="diagram-toolbar-label">Exibição:</span>
+                                <div class="chart-filter-pills" id="pills-diagram-mode">
+                                    <button type="button" class="chart-filter-pill is-active" data-mode="continuo" onclick="setDiagramViewMode('continuo')" title="Exibe os anos selecionados em sequência em uma mesma linha contínua">Linha Contínua</button>
+                                    <button type="button" class="chart-filter-pill" data-mode="sobreposto" onclick="setDiagramViewMode('sobreposto')" title="Sobrepõe os anos selecionados no mesmo gráfico (SE 01 a 52)">Sobreposto</button>
+                                    <button type="button" class="chart-filter-pill" data-mode="lado-a-lado" onclick="setDiagramViewMode('lado-a-lado')" title="Exibe um diagrama individual por ano, lado a lado">Lado a Lado</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- LEGENDA DAS ZONAS DO DIAGRAMA DE CONTROLE -->
+                        <div class="diagram-legend-bar">
+                            <span class="diagram-legend-item">
+                                <span class="diagram-legend-color" style="background: #dc2626;"></span>
+                                <strong>Zona de Epidemia</strong> (&gt; Q3 / Limiar Epidêmico)
+                            </span>
+                            <span class="diagram-legend-item">
+                                <span class="diagram-legend-color" style="background: #ea580c;"></span>
+                                <strong>Zona de Alerta</strong> (Mediana a Q3)
+                            </span>
+                            <span class="diagram-legend-item">
+                                <span class="diagram-legend-color" style="background: #039147;"></span>
+                                <strong>Zona de Segurança</strong> (Q1 a Mediana)
+                            </span>
+                            <span class="diagram-legend-item">
+                                <span class="diagram-legend-color" style="background: #2563eb;"></span>
+                                <strong>Zona de Sucesso</strong> (&lt; Q1 / Limite Inf.)
+                            </span>
+                            <span class="diagram-legend-item" style="margin-left: auto;">
+                                <span class="diagram-legend-line" style="background: #111827;"></span>
+                                <strong>Curva Observada (<span id="diagrama-ano-label">2026</span>)</strong>
+                            </span>
+                        </div>
+
+                        <div class="chart-container" id="diagram-single-container" style="min-height: 420px; height: 440px; position: relative;">
+                            <canvas id="chart-diagrama-controle" role="img" aria-label="Diagrama de controle epidemiológico da dengue com série histórica decenal"></canvas>
+                        </div>
+
+                        <!-- GRADE LADO A LADO POR ANO (EXIBIDA NO MODO "LADO A LADO") -->
+                        <div class="diagram-sidebyside-grid" id="diagram-grid-container" hidden></div>
+
+                        <!-- PAINEL INFERIOR INTEGRADO: STATUS DECENAL DA VIGILÂNCIA EPIDEMIOLÓGICA -->
+                        <div class="diagram-bottom-status-panel">
+                            <div class="status-panel-card" id="card-status-atual" style="border-left-color: #dc2626;">
+                                <span class="status-panel-eyebrow">Classificação na Última Semana</span>
+                                <strong id="diag-status-badge">🔴 Zona de Epidemia</strong>
+                                <span id="diag-status-desc">Incidência observada ultrapassou o limiar semanal de Q3</span>
+                            </div>
+                            <div class="status-panel-card" style="border-left-color: #039147;">
+                                <span class="status-panel-eyebrow">Pico Máximo do Limiar (Q3)</span>
+                                <strong id="diag-limiar-pico">89,6 por 100 mil hab. (SE 17)</strong>
+                                <span>3º Quartil Máximo no período de referência histórica</span>
+                            </div>
+                            <div class="status-panel-card" style="border-left-color: #ea580c;">
+                                <span class="status-panel-eyebrow">Sazonalidade Crítica Histórica</span>
+                                <strong>SE 04 a SE 20 (Jan a Mai)</strong>
+                                <span>Concentração histórica de 81% dos casos no município</span>
+                            </div>
+                            <div class="status-panel-card" style="border-left-color: #2563eb;">
+                                <span class="status-panel-eyebrow">Padrão Metodológico Oficial</span>
+                                <strong>Nota Técnica Nº 1/2023 MS</strong>
+                                <span>Estatística não paramétrica (=QUARTIL.EXC): robusta a surtos</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- RELATÓRIO EPIDEMIOLÓGICO SINTÉTICO NARRATIVO -->
+            <section class="data-section" id="relatorio-escrito-container" hidden aria-label="Relatório Epidemiológico Sintético Narrativo">
+                <div class="relatorio-escrito-card">
+                    <div class="card-header">
+                        <h3>Relatório Epidemiológico Sintético · Série Histórica Dengue (Análise Narrativa)</h3>
+                        <span class="chart-badge">Sintetizado via Dados Oficiais</span>
+                    </div>
+                    <div id="relatorio-escrito-conteudo"></div>
+                </div>
+            </section>
+
+            <!-- 02 - VISÃO GERAL / KPIS -->
+            <section class="data-section dashboard-summary" id="visao-geral" aria-labelledby="titulo-resumo">
+                <div class="section-heading">
+                    <div class="section-heading-copy">
+                        <p class="eyebrow">Visão Geral do Recorte</p>
+                        <h2 id="titulo-resumo">O cenário em quatro indicadores estratégicos</h2>
+                        <p>Os indicadores abaixo sintetizam a situação epidemiológica conforme os filtros selecionados.</p>
+                    </div>
+                    <span class="section-index" aria-hidden="true">02</span>
+                </div>
+                <div class="kpi-grid" data-od-id="resumo-indicadores">
+                    <article class="kpi-card" data-od-id="indicador-total-notificacoes">
+                        <div class="kpi-lbl">Total de Notificações</div>
+                        <div class="kpi-val" id="kpi-total">0</div>
+                        <div class="kpi-sub" id="kpi-total-sub">Série Histórica · Itatiaia/RJ</div>
+                    </article>
+                    <article class="kpi-card" data-od-id="indicador-casos-confirmados">
+                        <div class="kpi-lbl">Casos Confirmados</div>
+                        <div class="kpi-val" id="kpi-confirmados-val">0</div>
+                        <div class="kpi-sub" id="kpi-confirmados-sub">0% do recorte analisado</div>
+                    </article>
+                    <article class="kpi-card" data-od-id="indicador-top-bairro">
+                        <div class="kpi-lbl">Bairro com Mais Notificações</div>
+                        <div class="kpi-val kpi-val-text" id="kpi-top-bairro">—</div>
+                        <div class="kpi-sub" id="kpi-top-bairro-val">0 notificações</div>
+                    </article>
+                    <article class="kpi-card" data-od-id="indicador-taxa-cura">
+                        <div class="kpi-lbl">Taxa de Cura / Resolução</div>
+                        <div class="kpi-val" id="kpi-cura-rate">0%</div>
+                        <div class="kpi-sub" id="kpi-cura-sub">Desfechos clínicos favoráveis</div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- ESTADO VAZIO -->
+            <section class="empty-state" id="estado-vazio" hidden data-od-id="estado-vazio" aria-labelledby="titulo-estado-vazio">
+                <p class="eyebrow">Nenhum resultado</p>
+                <h2 id="titulo-estado-vazio">Não foram encontrados registros para este recorte.</h2>
+                <p>Ajuste os parâmetros de busca ou limpe os filtros para visualizar a totalidade dos dados.</p>
+                <button type="button" class="btn btn-primary" onclick="resetFilters()">Limpar filtros</button>
+            </section>
+
+            <!-- ESTADO DE ERRO -->
+            <section class="empty-state" id="estado-erro" hidden data-od-id="estado-erro" aria-labelledby="titulo-estado-erro">
+                <p class="eyebrow">Base indisponível</p>
+                <h2 id="titulo-estado-erro">Não foi possível carregar os dados em tempo real.</h2>
+                <p id="estado-erro-mensagem">Por favor, tente novamente. O sistema possui contingência automática para reconexão.</p>
+                <button type="button" class="btn btn-primary" onclick="manualRefreshData()">Tentar novamente</button>
+            </section>
+
+            <!-- 03 - EVOLUÇÃO TEMPORAL -->
+            <section class="data-section is-priority" id="evolucao" aria-labelledby="titulo-evolucao">
+                <div class="section-heading">
+                    <div class="section-heading-copy">
+                        <p class="eyebrow">Evolução Temporal</p>
+                        <h2 id="titulo-evolucao">Como os casos de dengue evoluem no tempo?</h2>
+                        <p>A curva mensal evidencia a sazonalidade característica do Aedes aegypti, enquanto as semanas epidemiológicas detalham a dinâmica dos surtos.</p>
+                    </div>
+                    <span class="section-index" aria-hidden="true">03</span>
+                </div>
+                <div class="chart-grid">
+                    <article class="chart-card chart-card-feature span-7" data-od-id="grafico-evolucao-mensal">
+                        <div class="chart-card-header chart-card-header-clean">
+                            <div class="chart-header-row">
+                                <div class="chart-card-title">Notificações por Mês</div>
+                                <div class="chart-header-actions">
+                                    <span class="chart-badge">Sazonalidade</span>
+                                    <button type="button" class="btn-chart-download" onclick="downloadChartImage('chart-mes', 'notificacoes-por-mes', 'Notificações por Mês')" title="Baixar gráfico (PNG)" aria-label="Baixar gráfico Notificações por Mês em PNG">
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="chart-header-subrow">
+                                <div class="chart-subtitle" style="font-size: 0.78rem; color: var(--muted);">Sazonalidade mensal no período selecionado</div>
+                                <div class="chart-filter-pills" id="pills-status-mes">
+                                    <button type="button" class="chart-filter-pill is-active" data-status="ambos" onclick="setStatusFilterMes('ambos')">Ambos</button>
+                                    <button type="button" class="chart-filter-pill" data-status="confirmados" onclick="setStatusFilterMes('confirmados')"><span class="pill-dot dot-conf"></span>Confirmados</button>
+                                    <button type="button" class="chart-filter-pill" data-status="descartados" onclick="setStatusFilterMes('descartados')"><span class="pill-dot dot-desc"></span>Descartados</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chart-container"><canvas id="chart-mes" role="img" aria-label="Gráfico da evolução mensal das notificações de dengue"></canvas></div>
+                    </article>
+                    <article class="chart-card span-5" data-od-id="grafico-curva-epidemiologica">
+                        <div class="chart-card-header chart-card-header-clean">
+                            <div class="chart-header-row">
+                                <div class="chart-card-title">Distribuição por Semana Epidemiológica</div>
+                                <div class="chart-header-actions">
+                                    <span class="chart-badge">Curva Epidêmica</span>
+                                    <button type="button" class="btn-chart-download" onclick="downloadChartImage('chart-semana', 'distribuicao-semana-epidemiologica', 'Distribuição por Semana Epidemiológica')" title="Baixar gráfico (PNG)" aria-label="Baixar gráfico Distribuição por Semana Epidemiológica em PNG">
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="chart-header-subrow">
+                                <div class="chart-subtitle" style="font-size: 0.78rem; color: var(--muted);">Curva detalhada semana a semana</div>
+                                <div class="chart-filter-pills" id="pills-status-semana">
+                                    <button type="button" class="chart-filter-pill is-active" data-status="ambos" onclick="setStatusFilterSemana('ambos')">Ambos</button>
+                                    <button type="button" class="chart-filter-pill" data-status="confirmados" onclick="setStatusFilterSemana('confirmados')"><span class="pill-dot dot-conf"></span>Confirmados</button>
+                                    <button type="button" class="chart-filter-pill" data-status="descartados" onclick="setStatusFilterSemana('descartados')"><span class="pill-dot dot-desc"></span>Descartados</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chart-container"><canvas id="chart-semana" role="img" aria-label="Gráfico de notificações por semana epidemiológica"></canvas></div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- 04 - PERFIL SOCIODEMOGRÁFICO -->
+            <section class="data-section" id="perfil" aria-labelledby="titulo-perfil">
+                <div class="section-heading">
+                    <div class="section-heading-copy">
+                        <p class="eyebrow">Perfil Sociodemográfico</p>
+                        <h2 id="titulo-perfil">Qual é o perfil das pessoas acometidas por dengue?</h2>
+                        <p>A estratificação por faixa etária e sexo auxilia a direcionar ações educativas, atenção básica e cuidados com grupos prioritários.</p>
+                    </div>
+                    <span class="section-index" aria-hidden="true">04</span>
+                </div>
+                <div class="chart-grid">
+                    <article class="chart-card span-7" data-od-id="grafico-faixa-etaria">
+                        <div class="chart-card-header">
+                            <div class="chart-card-title">Distribuição por Faixa Etária</div>
+                            <div class="chart-header-actions">
+                                <span class="chart-badge">Ciclos de Vida</span>
+                                <button type="button" class="btn-chart-download" onclick="downloadChartImage('chart-idade', 'distribuicao-faixa-etaria', 'Distribuição por Faixa Etária')" title="Baixar gráfico (PNG)" aria-label="Baixar gráfico Distribuição por Faixa Etária em PNG">
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="chart-container"><canvas id="chart-idade" role="img" aria-label="Gráfico de notificações por faixa etária"></canvas></div>
+                    </article>
+                    <article class="chart-card span-5" data-od-id="grafico-sexo">
+                        <div class="chart-card-header">
+                            <div class="chart-card-title">Distribuição por Sexo</div>
+                            <div class="chart-header-actions">
+                                <span class="chart-badge">Gênero</span>
+                                <button type="button" class="btn-chart-download" onclick="downloadChartImage('chart-sexo', 'distribuicao-por-sexo', 'Distribuição por Sexo')" title="Baixar gráfico (PNG)" aria-label="Baixar gráfico Distribuição por Sexo em PNG">
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="chart-container"><canvas id="chart-sexo" role="img" aria-label="Gráfico da distribuição das notificações por sexo"></canvas></div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- 05 - AGRAVOS E TERRITÓRIO -->
+            <section class="data-section is-priority" id="territorio" aria-labelledby="titulo-territorio">
+                <div class="section-heading">
+                    <div class="section-heading-copy">
+                        <p class="eyebrow">Território e Vigilância Ambiental</p>
+                        <h2 id="titulo-territorio">Onde as notificações de dengue se concentram?</h2>
+                        <p>O monitoramento espacial identifica os bairros com maior incidência de notificações para priorização das equipes de controle vetorial.</p>
+                    </div>
+                    <span class="section-index" aria-hidden="true">05</span>
+                </div>
+                <div class="chart-grid">
+                    <!-- COMPONENTE: MAPA DE GEORREFERENCIAMENTO DINÂMICO (span-12) -->
+                    <article class="chart-card chart-card-feature span-12 map-card-feature" id="card-mapa-georreferenciado" data-od-id="mapa-georreferenciado-card">
+                        <div class="chart-card-header map-header-layout">
+                            <div>
+                                <div class="chart-card-title">Mapa de Georreferenciamento Dinâmico · Casos de Dengue & Ovitrampas</div>
+                                <div class="chart-subtitle" style="font-size: 0.8rem; color: var(--muted); margin-top: 3px;">
+                                    Mapeamento espacial dinâmico das notificações epidemiológicas e do monitoramento entomológico por ovitrampas (PEs) · Município de Itatiaia/RJ
+                                </div>
+                            </div>
+                            <div class="map-header-badges">
+                                <span class="chart-badge" style="background: #e8f4ec; color: #039147;">Georreferenciamento Ativo</span>
+                                <span class="chart-badge" style="background: #e0f2fe; color: #0284c7;">Ovitrampas Integradas</span>
+                                <span class="chart-badge">OpenStreetMap · Leaflet</span>
+                            </div>
+                        </div>
+
+                        <!-- BARRA DE CONTROLES DO MAPA -->
+                        <div class="map-controls-toolbar">
+                            <!-- SELETOR DE CAMADAS DO MAPA -->
+                            <div class="map-filter-group">
+                                <span class="map-toolbar-label">Camadas:</span>
+                                <div class="map-pill-group" id="map-layer-pills">
+                                    <button type="button" class="map-pill is-active" data-layer="ambos" onclick="setMapLayerMode('ambos')" title="Exibir Casos de Dengue e Ovitrampas ao mesmo tempo">🔀 Casos + Ovitrampas</button>
+                                    <button type="button" class="map-pill" data-layer="dengue" onclick="setMapLayerMode('dengue')" title="Exibir apenas notificações de casos de Dengue">🦟 Apenas Casos</button>
+                                    <button type="button" class="map-pill" data-layer="ovitrampas" onclick="setMapLayerMode('ovitrampas')" title="Exibir apenas armadilhas ovitrampas em Pontos Estratégicos">🪤 Apenas Ovitrampas</button>
+                                </div>
+                            </div>
+
+                            <!-- SELETOR DE CICLO / LEITURA DAS OVITRAMPAS -->
+                            <div class="map-filter-group" id="group-ovitrampa-ciclo">
+                                <span class="map-toolbar-label">Leitura Ovitrampas:</span>
+                                <select id="select-ovitrampa-ciclo" class="map-select" onchange="changeOvitrampaCycle(this.value)" aria-label="Ciclo de Leitura das Ovitrampas">
+                                    <option value="c_28">28ª Leitura (29/09/2026) · Mais Recente</option>
+                                </select>
+                            </div>
+
+                            <!-- FILTRO DE STATUS CLÍNICO NO MAPA -->
+                            <div class="map-filter-group" id="group-dengue-status">
+                                <span class="map-toolbar-label">Filtro Casos:</span>
+                                <div class="map-pill-group" id="map-status-pills">
+                                    <button type="button" class="map-pill is-active" data-status="todos" onclick="setMapStatusFilter('todos')">Todos os Casos</button>
+                                    <button type="button" class="map-pill is-danger" data-status="confirmados" onclick="setMapStatusFilter('confirmados')">🔴 Confirmados</button>
+                                    <button type="button" class="map-pill is-warning" data-status="investigacao" onclick="setMapStatusFilter('investigacao')">🟡 Investigação</button>
+                                    <button type="button" class="map-pill is-success" data-status="descartados" onclick="setMapStatusFilter('descartados')">🟢 Descartados</button>
+                                </div>
+                            </div>
+
+                            <!-- MODO DE VISUALIZAÇÃO DOS CASOS -->
+                            <div class="map-filter-group" id="group-dengue-mode">
+                                <span class="map-toolbar-label">Modo Casos:</span>
+                                <div class="map-pill-group" id="map-viewmode-pills">
+                                    <button type="button" class="map-pill is-active" data-mode="clusters" onclick="setMapViewMode('clusters')">Clusters</button>
+                                    <button type="button" class="map-pill" data-mode="points" onclick="setMapViewMode('points')">Pontos</button>
+                                </div>
+                            </div>
+
+                            <!-- ATALHOS DE ZOOM RÁPIDO -->
+                            <div class="map-filter-group map-zoom-shortcuts">
+                                <span class="map-toolbar-label">Foco:</span>
+                                <div class="map-pill-group">
+                                    <button type="button" class="map-pill map-btn-sm" onclick="zoomMapTo('itatiaia')">Itatiaia (Geral)</button>
+                                    <button type="button" class="map-pill map-btn-sm" onclick="zoomMapTo('penedo')">Penedo</button>
+                                    <button type="button" class="map-pill map-btn-sm" onclick="zoomMapTo('maromba')">Maromba / Maringá</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BARRA DE STATUS / ESTATÍSTICAS DO MAPA -->
+                        <div class="map-stats-strip">
+                            <!-- Indicadores de Casos de Dengue -->
+                            <div class="map-stat-group" id="stats-group-dengue">
+                                <div class="map-stat-indicator">
+                                    <span class="map-stat-bullet" style="background: var(--fg);"></span>
+                                    <span>Casos Mapeados: <strong id="map-stat-total">0</strong></span>
+                                </div>
+                                <div class="map-stat-indicator">
+                                    <span class="map-stat-bullet" style="background: #dc2626;"></span>
+                                    <span>Confirmados: <strong id="map-stat-conf" style="color: #dc2626;">0</strong></span>
+                                </div>
+                                <div class="map-stat-indicator">
+                                    <span class="map-stat-bullet" style="background: #d97706;"></span>
+                                    <span>Investigação: <strong id="map-stat-inv" style="color: #d97706;">0</strong></span>
+                                </div>
+                                <div class="map-stat-indicator">
+                                    <span class="map-stat-bullet" style="background: #059669;"></span>
+                                    <span>Descartados: <strong id="map-stat-desc" style="color: #059669;">0</strong></span>
+                                </div>
+                            </div>
+
+                            <span class="map-stats-divider" id="stats-divider"></span>
+
+                            <!-- Indicadores de Ovitrampas -->
+                            <div class="map-stat-group" id="stats-group-ovitrampas">
+                                <div class="map-stat-indicator">
+                                    <span class="map-stat-bullet" style="background: #0284c7;"></span>
+                                    <span>Armadilhas (PEs): <strong id="map-stat-ovi-total">15</strong></span>
+                                </div>
+                                <div class="map-stat-indicator">
+                                    <span class="map-stat-bullet" style="background: #f98401;"></span>
+                                    <span>Positivas no Ciclo: <strong id="map-stat-ovi-pos" style="color: #f98401;">0</strong></span>
+                                </div>
+                                <div class="map-stat-indicator">
+                                    <span class="map-stat-bullet" style="background: #fe0000;"></span>
+                                    <span>Ovos no Ciclo: <strong id="map-stat-ovi-eggs" style="color: #fe0000;">0</strong></span>
+                                </div>
+                                <div class="map-stat-indicator">
+                                    <span class="map-stat-bullet" style="background: #7f017f;"></span>
+                                    <span>Maior Foco: <strong id="map-stat-ovi-max" style="color: var(--fg);">-</strong></span>
+                                </div>
+                            </div>
+
+                            <div class="map-stat-indicator map-stat-feedback-wrap" style="margin-left: auto;">
+                                <span id="map-geo-feedback" class="geo-status-tag">Inicializando mapa…</span>
+                            </div>
+                        </div>
+
+                        <!-- CONTAINER DO MAPA LEAFLET -->
+                        <div class="map-viewport-wrapper">
+                            <div id="mapa-georreferenciado" class="mapa-leaflet-canvas" role="region" aria-label="Mapa interativo de notificações epidemiológicas e ovitrampas de Itatiaia"></div>
+                        </div>
+
+                        <!-- LEGENDA TÉCNICA E CRÉDITOS DO MAPA -->
+                        <div class="map-footer-legend">
+                            <!-- Seção A: Legenda Casos de Dengue -->
+                            <div class="map-legend-section" id="legend-section-dengue">
+                                <span class="map-legend-title">Casos de Dengue:</span>
+                                <div class="map-legend-items">
+                                    <span class="map-legend-chip"><span class="chip-dot" style="background:#dc2626;"></span> Confirmado</span>
+                                    <span class="map-legend-chip"><span class="chip-dot" style="background:#d97706;"></span> Em Investigação</span>
+                                    <span class="map-legend-chip"><span class="chip-dot" style="background:#059669;"></span> Descartado</span>
+                                </div>
+                            </div>
+
+                            <!-- Seção B: Legenda Ovitrampas (Escala Oficial da Imagem) -->
+                            <div class="map-legend-section" id="legend-section-ovitrampas">
+                                <span class="map-legend-title">Ovitrampas (Ovos de <em>Aedes aegypti</em>):</span>
+                                <div class="map-legend-items map-legend-scale">
+                                    <span class="map-legend-chip"><span class="chip-square" style="background:#74d7ff; border-color:#38bdf8;"></span> 0 ovos</span>
+                                    <span class="map-legend-chip"><span class="chip-square" style="background:#c1ff7e; border-color:#a3e635;"></span> 1-20</span>
+                                    <span class="map-legend-chip"><span class="chip-square" style="background:#ffff00; border-color:#eab308;"></span> 21-50</span>
+                                    <span class="map-legend-chip"><span class="chip-square" style="background:#f98401; border-color:#ea580c;"></span> 51-100</span>
+                                    <span class="map-legend-chip"><span class="chip-square" style="background:#fe0000; border-color:#b91c1c;"></span> 101-X ovos</span>
+                                    <span class="map-legend-chip"><span class="chip-square" style="background:#7f017f; border-color:#581c87;"></span> Sem informação</span>
+                                </div>
+                            </div>
+
+                            <p class="map-attribution-note">
+                                Georreferenciamento integrado: centróides oficiais e eixos viários com microdispersão determinística (LGPD) · Pontos Estratégicos (PEs) com escala de postura da Vigilância Ambiental.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="chart-card chart-card-feature span-12" data-od-id="grafico-bairros">
+                        <div class="chart-card-header chart-card-header-clean">
+                            <div class="chart-header-row">
+                                <div class="chart-card-title">Bairros com Maior Número de Notificações · Ranking Geral Unificado</div>
+                                <div class="chart-header-actions">
+                                    <span class="chart-badge">Ranking Unificado</span>
+                                    <button type="button" class="btn-chart-download" onclick="downloadChartImage('chart-bairro', 'bairros-notificacoes-ranking', 'Bairros com Maior Número de Notificações · Ranking Geral Unificado')" title="Baixar gráfico (PNG)" aria-label="Baixar gráfico Bairros com Maior Número de Notificações em PNG">
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="chart-header-subrow">
+                                <div class="chart-subtitle" style="font-size: 0.78rem; color: var(--muted);">Distribuição decrescente de todos os bairros municipais com estratificação clínica</div>
+                                <div class="chart-filter-pills" id="pills-status-bairro">
+                                    <button type="button" class="chart-filter-pill is-active" data-status="ambos" onclick="setStatusFilterBairro('ambos')">Ambos (Confirmados + Descartados)</button>
+                                    <button type="button" class="chart-filter-pill" data-status="confirmados" onclick="setStatusFilterBairro('confirmados')"><span class="pill-dot dot-conf"></span>Apenas Confirmados</button>
+                                    <button type="button" class="chart-filter-pill" data-status="descartados" onclick="setStatusFilterBairro('descartados')"><span class="pill-dot dot-desc"></span>Apenas Descartados</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chart-container bairros-full-container">
+                            <canvas id="chart-bairro" role="img" aria-label="Ranking dos bairros com mais notificações"></canvas>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- 06 - DESFECHOS E ENCERRAMENTO -->
+            <section class="data-section" id="desfechos" aria-labelledby="titulo-desfecho">
+                <div class="section-heading">
+                    <div class="section-heading-copy">
+                        <p class="eyebrow">Desfechos e Encerramento</p>
+                        <h2 id="titulo-desfecho">Como os casos de dengue são encerrados?</h2>
+                        <p>A proporção de casos confirmados, descartados e os desfechos clínicos (cura e evolução) avaliam a eficácia do diagnóstico e da assistência.</p>
+                    </div>
+                    <span class="section-index" aria-hidden="true">06</span>
+                </div>
+                <div class="chart-grid">
+                    <article class="chart-card span-6" data-od-id="grafico-classificacao-final">
+                        <div class="chart-card-header">
+                            <div class="chart-card-title">Classificação Final das Notificações</div>
+                            <div class="chart-header-actions">
+                                <span class="chart-badge">Diagnóstico</span>
+                                <button type="button" class="btn-chart-download" onclick="downloadChartImage('chart-classificacao', 'classificacao-final', 'Classificação Final das Notificações')" title="Baixar gráfico (PNG)" aria-label="Baixar gráfico Classificação Final das Notificações em PNG">
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="chart-container"><canvas id="chart-classificacao" role="img" aria-label="Gráfico da classificação final das notificações"></canvas></div>
+                    </article>
+                    <article class="chart-card span-6" data-od-id="grafico-evolucao-clinica">
+                        <div class="chart-card-header">
+                            <div class="chart-card-title">Evolução Clínica dos Casos</div>
+                            <div class="chart-header-actions">
+                                <span class="chart-badge">Desfecho</span>
+                                <button type="button" class="btn-chart-download" onclick="downloadChartImage('chart-evolucao', 'evolucao-clinica', 'Evolução Clínica dos Casos')" title="Baixar gráfico (PNG)" aria-label="Baixar gráfico Evolução Clínica dos Casos em PNG">
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="chart-container"><canvas id="chart-evolucao" role="img" aria-label="Gráfico de evolução clínica dos casos"></canvas></div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- 07 - TABELA DE REGISTROS -->
+            <section class="data-section table-section" id="registros" aria-labelledby="titulo-registros">
+                <div class="table-card" data-od-id="tabela-notificacoes">
+                    <div class="table-heading">
+                        <div>
+                            <h2 id="titulo-registros">Registros Epidemiológicos Anonimizados</h2>
+                            <p>Listagem detalhada dos registros conforme o recorte selecionado. Base 100% anonimizada em estrita conformidade com a LGPD (Lei nº 13.709/2018).</p>
+                        </div>
+                        <span class="record-count" id="table-count-badge">0 registros</span>
+                    </div>
+                    <div class="table-wrapper" tabindex="0" role="region" aria-label="Tabela de registros epidemiológicos com rolagem horizontal">
+                        <table>
+                            <caption>Lista de notificações epidemiológicas de dengue filtradas</caption>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Data Notif.</th>
+                                    <th>Semana</th>
+                                    <th>Ano</th>
+                                    <th>Idade</th>
+                                    <th>Sexo</th>
+                                    <th>Bairro</th>
+                                    <th>Classificação</th>
+                                    <th>Evolução</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-body"></tbody>
+                        </table>
+                    </div>
+                    <div class="pagination">
+                        <button type="button" class="btn btn-secondary" id="page-previous" data-od-id="paginacao-anterior" onclick="prevPage()">Anterior</button>
+                        <span id="page-info" aria-live="polite">Página 1 de 1</span>
+                        <button type="button" class="btn btn-secondary" id="page-next" data-od-id="paginacao-proxima" onclick="nextPage()">Próxima</button>
+                    </div>
+                </div>
+
+                <!-- QUADRO COMPARATIVO CONSOLIDADO POR ANO (SÉRIE HISTÓRICA OFICIAL) -->
+                <div class="table-card" id="quadro-consolidado-historico" style="margin-top: 24px;" data-od-id="tabela-serie-historica-card">
+                    <div class="table-heading">
+                        <div>
+                            <p class="eyebrow" style="margin-bottom: 4px;">Série Histórica Oficial · 2016 a 2026</p>
+                            <h2 id="titulo-quadro-consolidado">Quadro Comparativo Consolidado por Ano (Série Histórica Oficial)</h2>
+                            <p>Visão decenal detalhada com o consolidado anual oficial de notificações, confirmações, descarte, taxas de positividade e bairros com maior incidência.</p>
+                        </div>
+                        <span class="record-count" style="background:#e8f4ec; color:#039147;">Base Consolidada</span>
+                    </div>
+                    <div class="table-wrapper" tabindex="0" role="region" aria-label="Tabela consolidada da série histórica de dengue">
+                        <table class="sh-table">
+                            <thead>
+                                <tr>
+                                    <th>Ano</th>
+                                    <th>Total Notificações</th>
+                                    <th>Confirmados</th>
+                                    <th>Descartados / Outros</th>
+                                    <th>Taxa de Confirmação</th>
+                                    <th>Bairro com Mais Casos</th>
+                                    <th>Classificação do Período</th>
+                                    <th>Ação</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sh-table-body">
+                                <!-- Preenchido dinamicamente via app.js?v=202612141135 -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- RODAPÉ INFORMATIVO -->
+        <footer class="page-footer" data-od-id="rodape-informativo">
+            <div class="footer-brand">
+                <strong>Vigilância Epidemiológica de Itatiaia · Secretaria Municipal de Saúde</strong>
+                <p>Painel oficial da Série Histórica de Dengue. Sistema protegido por Edge Security Vercel, Content Security Policy rigorosa e dados anonimizados conforme a LGPD.</p>
+            </div>
+            <nav class="dashboard-index" aria-label="Índice do dashboard" data-od-id="indice-dashboard">
+                <a href="#filtros"><span>01</span>Filtros</a>
+                <a href="#serie-historica"><span>02</span>Série Histórica</a>
+                <a href="#visao-geral"><span>03</span>Visão Geral</a>
+                <a href="#evolucao"><span>04</span>Evolução</a>
+                <a href="#perfil"><span>05</span>Perfil</a>
+                <a href="#territorio"><span>06</span>Território</a>
+                <a href="#desfechos"><span>07</span>Desfechos</a>
+                <a href="#registros"><span>08</span>Registros</a>
+            </nav>
+        </footer>
+    </div>
+
+    <!-- Script principal com arquitetura de segurança de software e sync automático -->
+    <script src="app.js?v=202612141135"></script>
+</body>
+</html>
