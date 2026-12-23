@@ -35,8 +35,20 @@ const BASE_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSwf5od1TRPLHf
 export default async function handler(req) {
   try {
     const { searchParams } = new URL(req.url);
-    const ano = searchParams.get('ano') || '2026';
-    const gid = YEAR_GIDS[ano] || YEAR_GIDS['2026'];
+    const ano = searchParams.get('ano') || String(new Date().getFullYear());
+    const gid = YEAR_GIDS[ano];
+    if (!gid) {
+      return new Response(JSON.stringify([]), {
+        status: 200,
+        headers: {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Cache-Control': 's-maxage=30, stale-while-revalidate=59, public',
+          'Access-Control-Allow-Origin': '*',
+          'Access-Control-Allow-Methods': 'GET, OPTIONS',
+          'X-Content-Type-Options': 'nosniff'
+        }
+      });
+    }
 
     const targetUrl = `${BASE_URL}?gid=${gid}&single=true&output=csv&_ts=${Date.now()}`;
 
@@ -137,7 +149,8 @@ function parseAndSanitizeCSV(csvText, fallbackYear) {
     const rawMes = getCol(row, 'MES', 'MÊS', 'NUMERO MES');
 
     // Cálculos e normalizações no Servidor
-    const anoNum = parseInt(anoVal, 10) || parseInt(fallbackYear, 10) || 2026;
+    const currentYear = new Date().getFullYear();
+    const anoNum = parseInt(anoVal, 10) || parseInt(fallbackYear, 10) || currentYear;
     const semanaNum = parseInt(semanaNotif, 10) || 0;
     const mesNum = parseInt(rawMes, 10) || extractMonthFromDate(dataNotif);
 
@@ -267,11 +280,12 @@ function calculateAge(idadeStr, dataNascStr, dataNotifStr, fallbackYear) {
     if (str.includes('/')) {
       const partsNasc = str.split('/');
       if (partsNasc.length === 3) {
+        const currentYear = new Date().getFullYear();
         let anoNasc = parseInt(partsNasc[2], 10);
         if (anoNasc < 100) anoNasc += 1900;
-        if (anoNasc > 2026) anoNasc -= 100;
+        if (anoNasc > currentYear) anoNasc -= 100;
         if (anoNasc <= 1900) return 0;
-        const refYear = fallbackYear || 2026;
+        const refYear = fallbackYear || currentYear;
         const diff = refYear - anoNasc;
         if (diff >= 0 && diff <= 120) return diff;
       }
@@ -288,11 +302,12 @@ function calculateAge(idadeStr, dataNascStr, dataNotifStr, fallbackYear) {
   if (dataNascStr) {
     const partsNasc = String(dataNascStr).trim().split('/');
     if (partsNasc.length === 3) {
+      const currentYear = new Date().getFullYear();
       let anoNasc = parseInt(partsNasc[2], 10);
       if (anoNasc < 100) anoNasc += 1900;
-      if (anoNasc > 2026) anoNasc -= 100;
+      if (anoNasc > currentYear) anoNasc -= 100;
       if (anoNasc <= 1900) return 0;
-      const refYear = fallbackYear || 2026;
+      const refYear = fallbackYear || currentYear;
       const diff = refYear - anoNasc;
       if (diff >= 0 && diff <= 120) return diff;
     }

@@ -30,7 +30,7 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
     
-    <link rel="stylesheet" href="styles.css?v=202612221555">
+    <link rel="stylesheet" href="styles.css?v=202612231423">
 </head>
 <body>
     <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo</a>
@@ -115,7 +115,7 @@
                             <span class="year-filter-hint">Clique em um ano para isolar ou selecione múltiplos anos para ativar a <strong>comparação interanual</strong>.</span>
                         </div>
                         <div class="year-pills" id="year-pills-list">
-                            <!-- Preenchido dinamicamente via app.js?v=202612221555 com 2016 a 2026 -->
+                            <!-- Preenchido dinamicamente via app.js?v=202612231423 com todos os anos disponíveis -->
                         </div>
                         <div class="comparative-banner" id="comparative-banner" hidden>
                             <span>📊 <strong>Modo Comparativo Ativo:</strong> Comparando indicadores e curvas dos anos <span id="comparative-years-label"></span></span>
@@ -156,13 +156,13 @@
                 </div>
             </section>
 
-            <!-- 01 - SÉRIE HISTÓRICA: DIAGRAMA DE CONTROLE DA DENGUE (2016 A 2026) -->
+            <!-- 01 - SÉRIE HISTÓRICA: DIAGRAMA DE CONTROLE DA DENGUE -->
             <section class="data-section is-priority" id="serie-historica" aria-labelledby="titulo-serie-historica">
                 <div class="section-heading">
                     <div class="section-heading-copy">
                         <p class="eyebrow">Série Histórica Oficial · Vigilância em Saúde</p>
                         <h2 id="titulo-serie-historica">Diagrama de Controle da Dengue em Itatiaia</h2>
-                        <p>Instrumento oficial preconizado pelo Ministério da Saúde e Vigilância Epidemiológica de Itatiaia para detecção precoce de surtos e epidemias. Utiliza a série histórica decenal (2016 a 2026) para estabelecer os limites de alerta, canal endêmico e o limiar epidêmico semanal.</p>
+                        <p>Instrumento oficial preconizado pelo Ministério da Saúde e Vigilância Epidemiológica de Itatiaia para detecção precoce de surtos e epidemias. Utiliza a série histórica oficial (<span id="serie-range-desc">2016 a 2025</span>) para estabelecer os limites de alerta, canal endêmico e o limiar epidêmico semanal.</p>
                     </div>
                     <span class="section-index" aria-hidden="true">01</span>
                 </div>
@@ -174,7 +174,7 @@
                             <div>
                                 <div class="chart-card-title">Diagrama de Controle da Dengue (Semanas 01 a 52)</div>
                                 <div class="chart-subtitle" style="font-size: 0.78rem; color: var(--muted); margin-top: 3px;">
-                                    Série Histórica (2016-2026) · Casos Prováveis de Residentes em Itatiaia/RJ (Primeiros Sintomas · Nota Técnica Nº 1/2023 MS)
+                                    Série Histórica (<span id="serie-range-subtitle">2016-2025</span>) · Casos Prováveis de Residentes em Itatiaia/RJ (Primeiros Sintomas · Nota Técnica Nº 1/2023 MS)
                                 </div>
                             </div>
                             <div class="diagram-controls-header" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -194,7 +194,7 @@
                             <div class="diagram-years-selector">
                                 <span class="diagram-toolbar-label">Anos:</span>
                                 <div class="diagram-year-pills" id="diagram-year-pills" role="group" aria-label="Selecionar um ou mais anos para o Diagrama de Controle">
-                                    <!-- Preenchido dinamicamente via app.js?v=202612221555 -->
+                                    <!-- Preenchido dinamicamente via app.js?v=202612231423 -->
                                 </div>
                             </div>
                             <div class="diagram-mode-selector">
@@ -227,7 +227,7 @@
                             </span>
                             <span class="diagram-legend-item" style="margin-left: auto;">
                                 <span class="diagram-legend-line" style="background: #111827;"></span>
-                                <strong>Curva Observada (<span id="diagrama-ano-label">2026</span>)</strong>
+                                <strong>Curva Observada (<span id="diagrama-ano-label">2025</span>)</strong>
                             </span>
                         </div>
 
@@ -690,9 +690,9 @@
                 <div class="table-card" id="quadro-consolidado-historico" style="margin-top: 24px;" data-od-id="tabela-serie-historica-card">
                     <div class="table-heading">
                         <div>
-                            <p class="eyebrow" style="margin-bottom: 4px;">Série Histórica Oficial · 2016 a 2026</p>
+                            <p class="eyebrow" style="margin-bottom: 4px;">Série Histórica Oficial · <span id="serie-range-eyebrow">2016 a 2025</span></p>
                             <h2 id="titulo-quadro-consolidado">Quadro Comparativo Consolidado por Ano (Série Histórica Oficial)</h2>
-                            <p>Visão decenal detalhada com o consolidado anual oficial de notificações, confirmações, descarte, taxas de positividade e bairros com maior incidência.</p>
+                            <p>Visão histórica detalhada com o consolidado anual oficial de notificações, confirmações, descarte, taxas de positividade e bairros com maior incidência.</p>
                         </div>
                         <span class="record-count" style="background:#e8f4ec; color:#039147;">Base Consolidada</span>
                     </div>
@@ -711,7 +711,7 @@
                                 </tr>
                             </thead>
                             <tbody id="sh-table-body">
-                                <!-- Preenchido dinamicamente via app.js?v=202612221555 -->
+                                <!-- Preenchido dinamicamente via app.js?v=202612231423 -->
                             </tbody>
                         </table>
                     </div>
@@ -739,6 +739,6 @@
     </div>
 
     <!-- Script principal com arquitetura de segurança de software e sync automático -->
-    <script src="app.js?v=202612221555"></script>
+    <script src="app.js?v=202612231423"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
  * Painel Oficial de Monitoramento Epidemiológico em Tempo Real
  * 
  * Engenharia de Software & Segurança de Aplicação:
- * - Série Histórica Decenal Completa (2016 a 2026) com dados oficiais
+ * - Série Histórica Completa (2016 em diante, preparado para 2027) com dados oficiais
  * - Suporte nativo a Vercel Serverless Function (/api/dados?ano=YYYY)
  * - Content Security Policy (CSP) Compliance
  * - Modo Comparativo Interanual Avançado (Filtro e Comparação de Múltiplos Anos)
@@ -17,20 +17,22 @@
  * ==============================================================================
  */
 
-// SÃ©rie HistÃ³rica Decenal Oficial de Itatiaia (2016 a 2026)
-const ALL_YEARS = ['2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'];
+// Série Histórica Oficial de Itatiaia (atualizada automaticamente via sync_dengue_dbf.ps1)
+const ALL_YEARS = ['2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025'];
+const FIRST_YEAR = ALL_YEARS[0] || '2016';
+const LATEST_YEAR = ALL_YEARS[ALL_YEARS.length - 1] || '2026';
 
 // População Oficial Anual de Itatiaia (IBGE / DATASUS / Censo 2022)
 const MUNICIPAL_POPULATION = {
     '2016': 30498, '2017': 30740, '2018': 31545, '2019': 31827,
     '2020': 32126, '2021': 32353, '2022': 32380, '2023': 32380,
-    '2024': 32380, '2025': 32380, '2026': 32380
+    '2024': 32380, '2025': 32380, '2026': 32380, '2027': 32380
 };
 
-const DIAGRAMA_CONTROLE_BASELINE = [{"se":1,"mediana":0,"q1":0,"limInf":0,"q3":9.26,"limSup":9.26,"years":{"2016":29.51,"2017":3.25,"2018":0,"2019":0,"2020":0,"2021":0,"2022":0,"2023":9.26,"2024":562.08,"2025":0,"2026":3.09}},{"se":2,"mediana":0,"q1":0,"limInf":0,"q3":0,"limSup":0,"years":{"2016":19.67,"2017":6.51,"2018":0,"2019":0,"2020":0,"2021":0,"2022":0,"2023":0,"2024":574.43,"2025":0,"2026":0}},{"se":3,"mediana":3.09,"q1":0,"limInf":0,"q3":3.11,"limSup":3.11,"years":{"2016":39.35,"2017":6.51,"2018":0,"2019":0,"2020":3.11,"2021":0,"2022":3.09,"2023":3.09,"2024":741.2,"2025":0,"2026":3.09}},{"se":4,"mediana":0,"q1":0,"limInf":0,"q3":6.23,"limSup":6.23,"years":{"2016":36.07,"2017":9.76,"2018":0,"2019":0,"2020":6.23,"2021":0,"2022":0,"2023":0,"2024":846.2,"2025":0,"2026":0}},{"se":5,"mediana":3.09,"q1":0,"limInf":0,"q3":15.56,"limSup":15.56,"years":{"2016":72.14,"2017":6.51,"2018":0,"2019":0,"2020":15.56,"2021":0,"2022":0,"2023":6.18,"2024":611.49,"2025":3.09,"2026":0}},{"se":6,"mediana":0,"q1":0,"limInf":0,"q3":9.26,"limSup":9.26,"years":{"2016":114.76,"2017":6.51,"2018":0,"2019":0,"2020":0,"2021":0,"2022":0,"2023":3.09,"2024":565.16,"2025":9.26,"2026":3.09}},{"se":7,"mediana":3.09,"q1":0,"limInf":0,"q3":3.14,"limSup":3.14,"years":{"2016":81.97,"2017":6.51,"2018":0,"2019":3.14,"2020":0,"2021":0,"2022":3.09,"2023":3.09,"2024":648.55,"2025":0,"2026":0}},{"se":8,"mediana":3.09,"q1":0,"limInf":0,"q3":15.44,"limSup":15.44,"years":{"2016":104.92,"2017":6.51,"2018":3.17,"2019":0,"2020":3.11,"2021":0,"2022":3.09,"2023":15.44,"2024":713.4,"2025":0,"2026":0}},{"se":9,"mediana":3.09,"q1":0,"limInf":0,"q3":9.26,"limSup":9.26,"years":{"2016":81.97,"2017":0,"2018":0,"2019":0,"2020":0,"2021":0,"2022":3.09,"2023":9.26,"2024":716.49,"2025":3.09,"2026":0}},{"se":10,"mediana":0,"q1":0,"limInf":0,"q3":6.23,"limSup":6.23,"years":{"2016":114.76,"2017":13.01,"2018":0,"2019":3.14,"2020":6.23,"2021":0,"2022":0,"2023":0,"2024":497.22,"2025":0,"2026":6.18}},{"se":11,"mediana":3.11,"q1":0,"limInf":0,"q3":6.18,"limSup":6.18,"years":{"2016":108.2,"2017":9.76,"2018":0,"2019":0,"2020":3.11,"2021":0,"2022":0,"2023":6.18,"2024":432.37,"2025":6.18,"2026":0}},{"se":12,"mediana":3.11,"q1":0,"limInf":0,"q3":30.88,"limSup":30.88,"years":{"2016":65.58,"2017":6.51,"2018":0,"2019":6.28,"2020":3.11,"2021":0,"2022":0,"2023":30.88,"2024":370.6,"2025":3.09,"2026":0}},{"se":13,"mediana":3.09,"q1":0,"limInf":0,"q3":33.97,"limSup":33.97,"years":{"2016":134.44,"2017":0,"2018":0,"2019":6.28,"2020":0,"2021":0,"2022":3.09,"2023":33.97,"2024":240.89,"2025":0,"2026":0}},{"se":14,"mediana":3.11,"q1":3.09,"limInf":3.09,"q3":37.06,"limSup":37.06,"years":{"2016":65.58,"2017":0,"2018":0,"2019":3.14,"2020":3.11,"2021":3.09,"2022":0,"2023":37.06,"2024":250.15,"2025":3.09,"2026":0}},{"se":15,"mediana":9.26,"q1":3.09,"limInf":3.09,"q3":21.62,"limSup":21.62,"years":{"2016":59.02,"2017":3.25,"2018":0,"2019":3.14,"2020":0,"2021":3.09,"2022":9.26,"2023":21.62,"2024":228.54,"2025":9.26,"2026":0}},{"se":16,"mediana":0,"q1":0,"limInf":0,"q3":61.77,"limSup":61.77,"years":{"2016":26.23,"2017":0,"2018":0,"2019":0,"2020":0,"2021":0,"2022":3.09,"2023":61.77,"2024":234.71,"2025":0,"2026":0}},{"se":17,"mediana":6.28,"q1":3.11,"limInf":3.11,"q3":89.56,"limSup":89.56,"years":{"2016":22.95,"2017":3.25,"2018":0,"2019":6.28,"2020":3.11,"2021":9.27,"2022":6.18,"2023":89.56,"2024":142.06,"2025":3.09,"2026":0}},{"se":18,"mediana":6.18,"q1":0,"limInf":0,"q3":64.85,"limSup":64.85,"years":{"2016":22.95,"2017":3.25,"2018":0,"2019":18.85,"2020":0,"2021":0,"2022":6.18,"2023":64.85,"2024":145.15,"2025":3.09,"2026":0}},{"se":19,"mediana":18.53,"q1":0,"limInf":0,"q3":49.41,"limSup":49.41,"years":{"2016":16.39,"2017":0,"2018":0,"2019":21.99,"2020":0,"2021":0,"2022":9.26,"2023":49.41,"2024":151.33,"2025":18.53,"2026":3.09}},{"se":20,"mediana":12.35,"q1":3.09,"limInf":3.09,"q3":37.06,"limSup":37.06,"years":{"2016":6.56,"2017":0,"2018":0,"2019":6.28,"2020":0,"2021":3.09,"2022":12.35,"2023":37.06,"2024":92.65,"2025":12.35,"2026":0}},{"se":21,"mediana":12.35,"q1":3.11,"limInf":3.11,"q3":52.5,"limSup":52.5,"years":{"2016":16.39,"2017":0,"2018":0,"2019":21.99,"2020":3.11,"2021":0,"2022":12.35,"2023":52.5,"2024":117.36,"2025":12.35,"2026":0}},{"se":22,"mediana":15.71,"q1":3.09,"limInf":3.09,"q3":21.62,"limSup":21.62,"years":{"2016":6.56,"2017":0,"2018":0,"2019":15.71,"2020":0,"2021":3.09,"2022":6.18,"2023":18.53,"2024":83.38,"2025":21.62,"2026":0}},{"se":23,"mediana":9.26,"q1":3.14,"limInf":3.14,"q3":27.79,"limSup":27.79,"years":{"2016":9.84,"2017":0,"2018":0,"2019":3.14,"2020":0,"2021":9.27,"2022":6.18,"2023":27.79,"2024":64.85,"2025":9.26,"2026":3.09}},{"se":24,"mediana":6.18,"q1":0,"limInf":0,"q3":24.71,"limSup":24.71,"years":{"2016":0,"2017":6.51,"2018":0,"2019":6.28,"2020":0,"2021":3.09,"2022":6.18,"2023":55.59,"2024":24.71,"2025":0,"2026":0}},{"se":25,"mediana":6.28,"q1":0,"limInf":0,"q3":15.44,"limSup":15.44,"years":{"2016":0,"2017":0,"2018":0,"2019":6.28,"2020":0,"2021":12.36,"2022":3.09,"2023":27.79,"2024":15.44,"2025":0,"2026":0}},{"se":26,"mediana":3.09,"q1":0,"limInf":0,"q3":15.44,"limSup":15.44,"years":{"2016":0,"2017":0,"2018":0,"2019":6.28,"2020":0,"2021":3.09,"2022":0,"2023":15.44,"2024":18.53,"2025":0,"2026":0}},{"se":27,"mediana":3.11,"q1":0,"limInf":0,"q3":12.35,"limSup":12.35,"years":{"2016":0,"2017":0,"2018":0,"2019":3.14,"2020":3.11,"2021":0,"2022":0,"2023":12.35,"2024":12.35,"2025":0,"2026":0}},{"se":28,"mediana":3.11,"q1":0,"limInf":0,"q3":9.26,"limSup":9.26,"years":{"2016":0,"2017":0,"2018":3.17,"2019":3.14,"2020":3.11,"2021":0,"2022":3.09,"2023":27.79,"2024":9.26,"2025":0,"2026":0}},{"se":29,"mediana":3.11,"q1":0,"limInf":0,"q3":24.71,"limSup":24.71,"years":{"2016":0,"2017":0,"2018":0,"2019":3.14,"2020":3.11,"2021":0,"2022":0,"2023":24.71,"2024":27.79,"2025":0,"2026":0}},{"se":30,"mediana":6.28,"q1":6.18,"limInf":6.18,"q3":9.34,"limSup":9.34,"years":{"2016":0,"2017":6.51,"2018":0,"2019":6.28,"2020":9.34,"2021":0,"2022":6.18,"2023":9.26,"2024":24.71,"2025":6.18,"2026":0}},{"se":31,"mediana":3.09,"q1":0,"limInf":0,"q3":18.53,"limSup":18.53,"years":{"2016":0,"2017":3.25,"2018":0,"2019":0,"2020":3.11,"2021":0,"2022":3.09,"2023":18.53,"2024":33.97,"2025":3.09,"2026":0}},{"se":32,"mediana":0,"q1":0,"limInf":0,"q3":18.53,"limSup":18.53,"years":{"2016":6.56,"2017":3.25,"2018":0,"2019":0,"2020":0,"2021":0,"2022":3.09,"2023":18.53,"2024":40.15,"2025":0,"2026":0}},{"se":33,"mediana":0,"q1":0,"limInf":0,"q3":12.35,"limSup":12.35,"years":{"2016":0,"2017":0,"2018":3.17,"2019":6.28,"2020":0,"2021":0,"2022":0,"2023":21.62,"2024":12.35,"2025":0,"2026":0}},{"se":34,"mediana":0,"q1":0,"limInf":0,"q3":9.27,"limSup":9.27,"years":{"2016":0,"2017":0,"2018":3.17,"2019":0,"2020":0,"2021":9.27,"2022":0,"2023":9.26,"2024":24.71,"2025":0,"2026":0}},{"se":35,"mediana":3.09,"q1":0,"limInf":0,"q3":12.35,"limSup":12.35,"years":{"2016":0,"2017":0,"2018":0,"2019":0,"2020":0,"2021":6.18,"2022":0,"2023":12.35,"2024":15.44,"2025":3.09,"2026":0}},{"se":36,"mediana":0,"q1":0,"limInf":0,"q3":21.62,"limSup":21.62,"years":{"2016":3.28,"2017":0,"2018":0,"2019":0,"2020":0,"2021":6.18,"2022":0,"2023":24.71,"2024":21.62,"2025":0,"2026":0}},{"se":37,"mediana":3.09,"q1":0,"limInf":0,"q3":21.62,"limSup":21.62,"years":{"2016":0,"2017":6.51,"2018":0,"2019":0,"2020":0,"2021":0,"2022":3.09,"2023":33.97,"2024":21.62,"2025":9.26,"2026":0}},{"se":38,"mediana":0,"q1":0,"limInf":0,"q3":15.44,"limSup":15.44,"years":{"2016":0,"2017":0,"2018":0,"2019":0,"2020":0,"2021":0,"2022":3.09,"2023":37.06,"2024":15.44,"2025":0,"2026":0}},{"se":39,"mediana":3.09,"q1":0,"limInf":0,"q3":9.27,"limSup":9.27,"years":{"2016":0,"2017":3.25,"2018":0,"2019":0,"2020":0,"2021":9.27,"2022":3.09,"2023":6.18,"2024":33.97,"2025":0,"2026":0}},{"se":40,"mediana":0,"q1":0,"limInf":0,"q3":6.18,"limSup":6.18,"years":{"2016":3.28,"2017":3.25,"2018":0,"2019":0,"2020":0,"2021":0,"2022":0,"2023":6.18,"2024":3.09,"2025":6.18,"2026":0}},{"se":41,"mediana":0,"q1":0,"limInf":0,"q3":3.09,"limSup":3.09,"years":{"2016":0,"2017":0,"2018":3.17,"2019":0,"2020":0,"2021":0,"2022":0,"2023":6.18,"2024":3.09,"2025":0,"2026":0}},{"se":42,"mediana":0,"q1":0,"limInf":0,"q3":3.09,"limSup":3.09,"years":{"2016":3.28,"2017":0,"2018":0,"2019":0,"2020":0,"2021":0,"2022":3.09,"2023":6.18,"2024":0,"2025":0,"2026":0}},{"se":43,"mediana":0,"q1":0,"limInf":0,"q3":6.18,"limSup":6.18,"years":{"2016":0,"2017":0,"2018":0,"2019":0,"2020":0,"2021":0,"2022":3.09,"2023":33.97,"2024":6.18,"2025":0,"2026":0}},{"se":44,"mediana":0,"q1":0,"limInf":0,"q3":6.18,"limSup":6.18,"years":{"2016":0,"2017":0,"2018":0,"2019":0,"2020":3.11,"2021":0,"2022":0,"2023":33.97,"2024":6.18,"2025":0,"2026":6.18}},{"se":45,"mediana":3.09,"q1":0,"limInf":0,"q3":9.26,"limSup":9.26,"years":{"2016":0,"2017":3.25,"2018":3.17,"2019":0,"2020":3.11,"2021":0,"2022":3.09,"2023":27.79,"2024":9.26,"2025":0,"2026":0}},{"se":46,"mediana":0,"q1":0,"limInf":0,"q3":3.09,"limSup":3.09,"years":{"2016":0,"2017":0,"2018":0,"2019":0,"2020":0,"2021":0,"2022":0,"2023":74.12,"2024":3.09,"2025":0,"2026":3.09}},{"se":47,"mediana":0,"q1":0,"limInf":0,"q3":9.26,"limSup":9.26,"years":{"2016":0,"2017":6.51,"2018":0,"2019":0,"2020":0,"2021":0,"2022":0,"2023":46.32,"2024":9.26,"2025":0,"2026":9.26}},{"se":48,"mediana":3.09,"q1":0,"limInf":0,"q3":3.14,"limSup":3.14,"years":{"2016":0,"2017":0,"2018":0,"2019":3.14,"2020":3.11,"2021":0,"2022":0,"2023":71.03,"2024":3.09,"2025":0,"2026":18.53}},{"se":49,"mediana":0,"q1":0,"limInf":0,"q3":0,"limSup":0,"years":{"2016":0,"2017":0,"2018":0,"2019":0,"2020":0,"2021":0,"2022":0,"2023":157.5,"2024":0,"2025":0,"2026":0}},{"se":50,"mediana":3.14,"q1":0,"limInf":0,"q3":6.18,"limSup":6.18,"years":{"2016":0,"2017":0,"2018":0,"2019":3.14,"2020":0,"2021":6.18,"2022":0,"2023":342.8,"2024":6.18,"2025":0,"2026":3.09}},{"se":51,"mediana":0,"q1":0,"limInf":0,"q3":3.09,"limSup":3.09,"years":{"2016":0,"2017":0,"2018":0,"2019":0,"2020":0,"2021":3.09,"2022":0,"2023":416.92,"2024":3.09,"2025":0,"2026":0}},{"se":52,"mediana":0,"q1":0,"limInf":0,"q3":6.18,"limSup":6.18,"years":{"2016":0,"2017":3.25,"2018":0,"2019":0,"2020":0,"2021":0,"2022":0,"2023":518.84,"2024":6.18,"2025":3.09,"2026":0}}];
+const DIAGRAMA_CONTROLE_BASELINE = [{"se":1,"mediana":0,"q1":0,"limInf":0,"q3":9.26,"limSup":9.26,"years":{"2016":29.51,"2017":3.25,"2018":0,"2019":0,"2020":0,"2021":0,"2022":0,"2023":9.26,"2024":562.08,"2025":0}},{"se":2,"mediana":0,"q1":0,"limInf":0,"q3":0,"limSup":0,"years":{"2016":19.67,"2017":6.51,"2018":0,"2019":0,"2020":0,"2021":0,"2022":0,"2023":0,"2024":574.43,"2025":0}},{"se":3,"mediana":3.09,"q1":0,"limInf":0,"q3":3.11,"limSup":3.11,"years":{"2016":39.35,"2017":6.51,"2018":0,"2019":0,"2020":3.11,"2021":0,"2022":3.09,"2023":3.09,"2024":741.2,"2025":0}},{"se":4,"mediana":0,"q1":0,"limInf":0,"q3":6.23,"limSup":6.23,"years":{"2016":36.07,"2017":9.76,"2018":0,"2019":0,"2020":6.23,"2021":0,"2022":0,"2023":0,"2024":846.2,"2025":0}},{"se":5,"mediana":3.09,"q1":0,"limInf":0,"q3":15.56,"limSup":15.56,"years":{"2016":72.14,"2017":6.51,"2018":0,"2019":0,"2020":15.56,"2021":0,"2022":0,"2023":6.18,"2024":611.49,"2025":3.09}},{"se":6,"mediana":0,"q1":0,"limInf":0,"q3":9.26,"limSup":9.26,"years":{"2016":114.76,"2017":6.51,"2018":0,"2019":0,"2020":0,"2021":0,"2022":0,"2023":3.09,"2024":565.16,"2025":9.26}},{"se":7,"mediana":3.09,"q1":0,"limInf":0,"q3":3.14,"limSup":3.14,"years":{"2016":81.97,"2017":6.51,"2018":0,"2019":3.14,"2020":0,"2021":0,"2022":3.09,"2023":3.09,"2024":648.55,"2025":0}},{"se":8,"mediana":3.09,"q1":0,"limInf":0,"q3":15.44,"limSup":15.44,"years":{"2016":104.92,"2017":6.51,"2018":3.17,"2019":0,"2020":3.11,"2021":0,"2022":3.09,"2023":15.44,"2024":713.4,"2025":0}},{"se":9,"mediana":3.09,"q1":0,"limInf":0,"q3":9.26,"limSup":9.26,"years":{"2016":81.97,"2017":0,"2018":0,"2019":0,"2020":0,"2021":0,"2022":3.09,"2023":9.26,"2024":716.49,"2025":3.09}},{"se":10,"mediana":0,"q1":0,"limInf":0,"q3":6.23,"limSup":6.23,"years":{"2016":114.76,"2017":13.01,"2018":0,"2019":3.14,"2020":6.23,"2021":0,"2022":0,"2023":0,"2024":497.22,"2025":0}},{"se":11,"mediana":3.11,"q1":0,"limInf":0,"q3":6.18,"limSup":6.18,"years":{"2016":108.2,"2017":9.76,"2018":0,"2019":0,"2020":3.11,"2021":0,"2022":0,"2023":6.18,"2024":432.37,"2025":6.18}},{"se":12,"mediana":3.11,"q1":0,"limInf":0,"q3":30.88,"limSup":30.88,"years":{"2016":65.58,"2017":6.51,"2018":0,"2019":6.28,"2020":3.11,"2021":0,"2022":0,"2023":30.88,"2024":370.6,"2025":3.09}},{"se":13,"mediana":3.09,"q1":0,"limInf":0,"q3":33.97,"limSup":33.97,"years":{"2016":134.44,"2017":0,"2018":0,"2019":6.28,"2020":0,"2021":0,"2022":3.09,"2023":33.97,"2024":240.89,"2025":0}},{"se":14,"mediana":3.11,"q1":3.09,"limInf":3.09,"q3":37.06,"limSup":37.06,"years":{"2016":65.58,"2017":0,"2018":0,"2019":3.14,"2020":3.11,"2021":3.09,"2022":0,"2023":37.06,"2024":250.15,"2025":3.09}},{"se":15,"mediana":9.26,"q1":3.09,"limInf":3.09,"q3":21.62,"limSup":21.62,"years":{"2016":59.02,"2017":3.25,"2018":0,"2019":3.14,"2020":0,"2021":3.09,"2022":9.26,"2023":21.62,"2024":228.54,"2025":9.26}},{"se":16,"mediana":0,"q1":0,"limInf":0,"q3":61.77,"limSup":61.77,"years":{"2016":26.23,"2017":0,"2018":0,"2019":0,"2020":0,"2021":0,"2022":3.09,"2023":61.77,"2024":234.71,"2025":0}},{"se":17,"mediana":6.28,"q1":3.11,"limInf":3.11,"q3":89.56,"limSup":89.56,"years":{"2016":22.95,"2017":3.25,"2018":0,"2019":6.28,"2020":3.11,"2021":9.27,"2022":6.18,"2023":89.56,"2024":142.06,"2025":3.09}},{"se":18,"mediana":6.18,"q1":0,"limInf":0,"q3":64.85,"limSup":64.85,"years":{"2016":22.95,"2017":3.25,"2018":0,"2019":18.85,"2020":0,"2021":0,"2022":6.18,"2023":64.85,"2024":145.15,"2025":3.09}},{"se":19,"mediana":18.53,"q1":0,"limInf":0,"q3":49.41,"limSup":49.41,"years":{"2016":16.39,"2017":0,"2018":0,"2019":21.99,"2020":0,"2021":0,"2022":9.26,"2023":49.41,"2024":151.33,"2025":18.53}},{"se":20,"mediana":12.35,"q1":3.09,"limInf":3.09,"q3":37.06,"limSup":37.06,"years":{"2016":6.56,"2017":0,"2018":0,"2019":6.28,"2020":0,"2021":3.09,"2022":12.35,"2023":37.06,"2024":92.65,"2025":12.35}},{"se":21,"mediana":12.35,"q1":3.11,"limInf":3.11,"q3":52.5,"limSup":52.5,"years":{"2016":16.39,"2017":0,"2018":0,"2019":21.99,"2020":3.11,"2021":0,"2022":12.35,"2023":52.5,"2024":117.36,"2025":12.35}},{"se":22,"mediana":15.71,"q1":3.09,"limInf":3.09,"q3":21.62,"limSup":21.62,"years":{"2016":6.56,"2017":0,"2018":0,"2019":15.71,"2020":0,"2021":3.09,"2022":6.18,"2023":18.53,"2024":83.38,"2025":21.62}},{"se":23,"mediana":9.26,"q1":3.14,"limInf":3.14,"q3":27.79,"limSup":27.79,"years":{"2016":9.84,"2017":0,"2018":0,"2019":3.14,"2020":0,"2021":9.27,"2022":6.18,"2023":27.79,"2024":64.85,"2025":9.26}},{"se":24,"mediana":6.18,"q1":0,"limInf":0,"q3":24.71,"limSup":24.71,"years":{"2016":0,"2017":6.51,"2018":0,"2019":6.28,"2020":0,"2021":3.09,"2022":6.18,"2023":55.59,"2024":24.71,"2025":0}},{"se":25,"mediana":6.28,"q1":0,"limInf":0,"q3":15.44,"limSup":15.44,"years":{"2016":0,"2017":0,"2018":0,"2019":6.28,"2020":0,"2021":12.36,"2022":3.09,"2023":27.79,"2024":15.44,"2025":0}},{"se":26,"mediana":3.09,"q1":0,"limInf":0,"q3":15.44,"limSup":15.44,"years":{"2016":0,"2017":0,"2018":0,"2019":6.28,"2020":0,"2021":3.09,"2022":0,"2023":15.44,"2024":18.53,"2025":0}},{"se":27,"mediana":3.11,"q1":0,"limInf":0,"q3":12.35,"limSup":12.35,"years":{"2016":0,"2017":0,"2018":0,"2019":3.14,"2020":3.11,"2021":0,"2022":0,"2023":12.35,"2024":12.35,"2025":0}},{"se":28,"mediana":3.11,"q1":0,"limInf":0,"q3":9.26,"limSup":9.26,"years":{"2016":0,"2017":0,"2018":3.17,"2019":3.14,"2020":3.11,"2021":0,"2022":3.09,"2023":27.79,"2024":9.26,"2025":0}},{"se":29,"mediana":3.11,"q1":0,"limInf":0,"q3":24.71,"limSup":24.71,"years":{"2016":0,"2017":0,"2018":0,"2019":3.14,"2020":3.11,"2021":0,"2022":0,"2023":24.71,"2024":27.79,"2025":0}},{"se":30,"mediana":6.28,"q1":6.18,"limInf":6.18,"q3":9.34,"limSup":9.34,"years":{"2016":0,"2017":6.51,"2018":0,"2019":6.28,"2020":9.34,"2021":0,"2022":6.18,"2023":9.26,"2024":24.71,"2025":6.18}},{"se":31,"mediana":3.09,"q1":0,"limInf":0,"q3":18.53,"limSup":18.53,"years":{"2016":0,"2017":3.25,"2018":0,"2019":0,"2020":3.11,"2021":0,"2022":3.09,"2023":18.53,"2024":33.97,"2025":3.09}},{"se":32,"mediana":0,"q1":0,"limInf":0,"q3":18.53,"limSup":18.53,"years":{"2016":6.56,"2017":3.25,"2018":0,"2019":0,"2020":0,"2021":0,"2022":3.09,"2023":18.53,"2024":40.15,"2025":0}},{"se":33,"mediana":0,"q1":0,"limInf":0,"q3":12.35,"limSup":12.35,"years":{"2016":0,"2017":0,"2018":3.17,"2019":6.28,"2020":0,"2021":0,"2022":0,"2023":21.62,"2024":12.35,"2025":0}},{"se":34,"mediana":0,"q1":0,"limInf":0,"q3":9.27,"limSup":9.27,"years":{"2016":0,"2017":0,"2018":3.17,"2019":0,"2020":0,"2021":9.27,"2022":0,"2023":9.26,"2024":24.71,"2025":0}},{"se":35,"mediana":3.09,"q1":0,"limInf":0,"q3":12.35,"limSup":12.35,"years":{"2016":0,"2017":0,"2018":0,"2019":0,"2020":0,"2021":6.18,"2022":0,"2023":12.35,"2024":15.44,"2025":3.09}},{"se":36,"mediana":0,"q1":0,"limInf":0,"q3":21.62,"limSup":21.62,"years":{"2016":3.28,"2017":0,"2018":0,"2019":0,"2020":0,"2021":6.18,"2022":0,"2023":24.71,"2024":21.62,"2025":0}},{"se":37,"mediana":3.09,"q1":0,"limInf":0,"q3":21.62,"limSup":21.62,"years":{"2016":0,"2017":6.51,"2018":0,"2019":0,"2020":0,"2021":0,"2022":3.09,"2023":33.97,"2024":21.62,"2025":9.26}},{"se":38,"mediana":0,"q1":0,"limInf":0,"q3":15.44,"limSup":15.44,"years":{"2016":0,"2017":0,"2018":0,"2019":0,"2020":0,"2021":0,"2022":3.09,"2023":37.06,"2024":15.44,"2025":0}},{"se":39,"mediana":3.09,"q1":0,"limInf":0,"q3":9.27,"limSup":9.27,"years":{"2016":0,"2017":3.25,"2018":0,"2019":0,"2020":0,"2021":9.27,"2022":3.09,"2023":6.18,"2024":33.97,"2025":0}},{"se":40,"mediana":0,"q1":0,"limInf":0,"q3":6.18,"limSup":6.18,"years":{"2016":3.28,"2017":3.25,"2018":0,"2019":0,"2020":0,"2021":0,"2022":0,"2023":6.18,"2024":3.09,"2025":6.18}},{"se":41,"mediana":0,"q1":0,"limInf":0,"q3":3.09,"limSup":3.09,"years":{"2016":0,"2017":0,"2018":3.17,"2019":0,"2020":0,"2021":0,"2022":0,"2023":6.18,"2024":3.09,"2025":0}},{"se":42,"mediana":0,"q1":0,"limInf":0,"q3":3.09,"limSup":3.09,"years":{"2016":3.28,"2017":0,"2018":0,"2019":0,"2020":0,"2021":0,"2022":3.09,"2023":6.18,"2024":0,"2025":0}},{"se":43,"mediana":0,"q1":0,"limInf":0,"q3":6.18,"limSup":6.18,"years":{"2016":0,"2017":0,"2018":0,"2019":0,"2020":0,"2021":0,"2022":3.09,"2023":33.97,"2024":6.18,"2025":0}},{"se":44,"mediana":0,"q1":0,"limInf":0,"q3":6.18,"limSup":6.18,"years":{"2016":0,"2017":0,"2018":0,"2019":0,"2020":3.11,"2021":0,"2022":0,"2023":33.97,"2024":6.18,"2025":0}},{"se":45,"mediana":3.09,"q1":0,"limInf":0,"q3":9.26,"limSup":9.26,"years":{"2016":0,"2017":3.25,"2018":3.17,"2019":0,"2020":3.11,"2021":0,"2022":3.09,"2023":27.79,"2024":9.26,"2025":0}},{"se":46,"mediana":0,"q1":0,"limInf":0,"q3":3.09,"limSup":3.09,"years":{"2016":0,"2017":0,"2018":0,"2019":0,"2020":0,"2021":0,"2022":0,"2023":74.12,"2024":3.09,"2025":0}},{"se":47,"mediana":0,"q1":0,"limInf":0,"q3":9.26,"limSup":9.26,"years":{"2016":0,"2017":6.51,"2018":0,"2019":0,"2020":0,"2021":0,"2022":0,"2023":46.32,"2024":9.26,"2025":0}},{"se":48,"mediana":3.09,"q1":0,"limInf":0,"q3":3.14,"limSup":3.14,"years":{"2016":0,"2017":0,"2018":0,"2019":3.14,"2020":3.11,"2021":0,"2022":0,"2023":71.03,"2024":3.09,"2025":0}},{"se":49,"mediana":0,"q1":0,"limInf":0,"q3":0,"limSup":0,"years":{"2016":0,"2017":0,"2018":0,"2019":0,"2020":0,"2021":0,"2022":0,"2023":157.5,"2024":0,"2025":0}},{"se":50,"mediana":3.14,"q1":0,"limInf":0,"q3":6.18,"limSup":6.18,"years":{"2016":0,"2017":0,"2018":0,"2019":3.14,"2020":0,"2021":6.18,"2022":0,"2023":342.8,"2024":6.18,"2025":0}},{"se":51,"mediana":0,"q1":0,"limInf":0,"q3":3.09,"limSup":3.09,"years":{"2016":0,"2017":0,"2018":0,"2019":0,"2020":0,"2021":3.09,"2022":0,"2023":416.92,"2024":3.09,"2025":0}},{"se":52,"mediana":0,"q1":0,"limInf":0,"q3":6.18,"limSup":6.18,"years":{"2016":0,"2017":3.25,"2018":0,"2019":0,"2020":0,"2021":0,"2022":0,"2023":518.84,"2024":6.18,"2025":3.09}}];
 
 // Série Histórica Oficial Consolidada por Ano
-const HISTORICAL_SERIES_STATS = [{"ano":"2016","notif":637,"conf":153,"desc":244,"taxa":"24.0%","topBairro":"VILA FLORIDA","status":"Epidêmico","statusClass":"tag-danger"},{"ano":"2017","notif":49,"conf":1,"desc":7,"taxa":"2.0%","topBairro":"PENEDO","status":"Controle","statusClass":"tag-success"},{"ano":"2018","notif":27,"conf":2,"desc":21,"taxa":"7.4%","topBairro":"PENEDO","status":"Controle","statusClass":"tag-success"},{"ano":"2019","notif":147,"conf":53,"desc":94,"taxa":"36.1%","topBairro":"CAMPO ALEGRE","status":"Alerta","statusClass":"tag-warning"},{"ano":"2020","notif":60,"conf":25,"desc":34,"taxa":"41.7%","topBairro":"VILA MAIA","status":"Controle","statusClass":"tag-success"},{"ano":"2021","notif":54,"conf":4,"desc":25,"taxa":"7.4%","topBairro":"JARDIM ITATIAIA","status":"Controle","statusClass":"tag-success"},{"ano":"2022","notif":184,"conf":13,"desc":142,"taxa":"7.1%","topBairro":"CAMPO ALEGRE","status":"Alerta","statusClass":"tag-warning"},{"ano":"2023","notif":1570,"conf":454,"desc":759,"taxa":"28.9%","topBairro":"CAMPO ALEGRE","status":"Epidêmico","statusClass":"tag-danger"},{"ano":"2024","notif":5322,"conf":2511,"desc":2209,"taxa":"47.2%","topBairro":"PENEDO","status":"Epidêmico","statusClass":"tag-danger"},{"ano":"2025","notif":426,"conf":24,"desc":378,"taxa":"5.6%","topBairro":"PENEDO","status":"Alerta","statusClass":"tag-warning"},{"ano":"2026","notif":265,"conf":16,"desc":245,"taxa":"6.0%","topBairro":"PENEDO","status":"Alerta","statusClass":"tag-warning"}];
+const HISTORICAL_SERIES_STATS = [{"ano":"2016","notif":637,"conf":153,"desc":244,"taxa":"24.0%","topBairro":"VILA FLORIDA","status":"Epidêmico","statusClass":"tag-danger"},{"ano":"2017","notif":49,"conf":1,"desc":7,"taxa":"2.0%","topBairro":"PENEDO","status":"Controle","statusClass":"tag-success"},{"ano":"2018","notif":27,"conf":2,"desc":21,"taxa":"7.4%","topBairro":"PENEDO","status":"Controle","statusClass":"tag-success"},{"ano":"2019","notif":147,"conf":53,"desc":94,"taxa":"36.1%","topBairro":"CAMPO ALEGRE","status":"Alerta","statusClass":"tag-warning"},{"ano":"2020","notif":60,"conf":25,"desc":34,"taxa":"41.7%","topBairro":"VILA MAIA","status":"Controle","statusClass":"tag-success"},{"ano":"2021","notif":54,"conf":4,"desc":25,"taxa":"7.4%","topBairro":"JARDIM ITATIAIA","status":"Controle","statusClass":"tag-success"},{"ano":"2022","notif":184,"conf":13,"desc":142,"taxa":"7.1%","topBairro":"CAMPO ALEGRE","status":"Alerta","statusClass":"tag-warning"},{"ano":"2023","notif":1570,"conf":454,"desc":759,"taxa":"28.9%","topBairro":"CAMPO ALEGRE","status":"Epidêmico","statusClass":"tag-danger"},{"ano":"2024","notif":5322,"conf":2511,"desc":2209,"taxa":"47.2%","topBairro":"PENEDO","status":"Epidêmico","statusClass":"tag-danger"},{"ano":"2025","notif":426,"conf":24,"desc":378,"taxa":"5.6%","topBairro":"PENEDO","status":"Alerta","statusClass":"tag-warning"}];
 // Registrar plugins Chart.js
 if (typeof ChartDataLabels !== "undefined") {
     Chart.register(ChartDataLabels);
@@ -76,7 +78,8 @@ const PALETTE = {
         '2023': '#ec4899',
         '2024': '#dc2626',
         '2025': '#14b8a6',
-        '2026': '#8b5cf6'
+        '2026': '#8b5cf6',
+        '2027': '#f59e0b'
     }
 };
 
@@ -108,10 +111,20 @@ function initDashboard() {
     try {
         localStorage.removeItem('geo_cache_itatiaia_v1');
     } catch (e) {}
+    syncDynamicYearLabels();
     renderYearPills();
     initGeoMap();
     loadActiveYearsData();
     startAutoSyncTimer();
+}
+
+function syncDynamicYearLabels() {
+    const descEl = document.getElementById('serie-range-desc');
+    if (descEl) descEl.textContent = `${FIRST_YEAR} a ${LATEST_YEAR}`;
+    const subEl = document.getElementById('serie-range-subtitle');
+    if (subEl) subEl.textContent = `${FIRST_YEAR}-${LATEST_YEAR}`;
+    const eyeEl = document.getElementById('serie-range-eyebrow');
+    if (eyeEl) eyeEl.textContent = `${FIRST_YEAR} a ${LATEST_YEAR}`;
 }
 
 function startAutoSyncTimer() {
@@ -125,8 +138,8 @@ function startAutoSyncTimer() {
         updateSyncLabel();
 
         if (secondsLeft <= 0) {
-            // Invalida cache de 2026 e anos selecionados para buscar novas notificações da planilha
-            delete yearRecordsCache['2026'];
+            // Invalida cache do ano mais recente e dos anos selecionados para buscar novas notificações
+            delete yearRecordsCache[LATEST_YEAR];
             selectedYears.forEach(y => delete yearRecordsCache[y]);
             loadActiveYearsData();
             secondsLeft = 30;
@@ -231,11 +244,12 @@ function setStatusFilterBairro(status) {
 //    Multi-ano (Linha Contínua, Sobreposto e Lado a Lado) + Zoom Nativo + Download
 // ==============================================================================
 
-let diagramSelectedYears = ['2026'];
+let diagramSelectedYears = [LATEST_YEAR];
 let diagramViewMode = 'continuo'; // 'continuo' | 'sobreposto' | 'lado-a-lado'
 let sideBySideChartInstances = [];
 
 const DIAGRAM_MULTI_COLORS = {
+    '2027': '#e11d48',
     '2026': '#0f172a',
     '2025': '#0284c7',
     '2024': '#9333ea',
@@ -429,11 +443,11 @@ function getYearObservedData(yearStr) {
         : 32380;
 
     // Só recalcula dinamicamente em memória quando o ano está completo no cache
-    // (para anos anteriores a 2026, também requer o ano seguinte para casos com início de sintomas em dez. notificados em jan.)
+    // (para anos anteriores ao mais recente, também requer o ano seguinte para casos com início de sintomas em dez. notificados em jan.)
     const hasCompleteLiveSet = Boolean(
         yearRecordsCache[yr] &&
         yearRecordsCache[yr].length > 0 &&
-        (yr === '2026' || (yearRecordsCache[nextYr] && yearRecordsCache[nextYr].length > 0))
+        (yr === LATEST_YEAR || (yearRecordsCache[nextYr] && yearRecordsCache[nextYr].length > 0))
     );
 
     const weeklyCounts = new Array(53).fill(0);
@@ -441,7 +455,7 @@ function getYearObservedData(yearStr) {
 
     if (hasCompleteLiveSet) {
         const pools = [yearRecordsCache[yr]];
-        if (yr !== '2026' && yearRecordsCache[nextYr]) {
+        if (yr !== LATEST_YEAR && yearRecordsCache[nextYr]) {
             pools.push(yearRecordsCache[nextYr]);
         }
         pools.forEach(pool => {
@@ -574,7 +588,7 @@ function renderDiagramaControle(targetYear = null) {
     }
 
     if (!diagramSelectedYears || diagramSelectedYears.length === 0) {
-        diagramSelectedYears = ['2026'];
+        diagramSelectedYears = [LATEST_YEAR];
         renderDiagramYearPills();
     }
 
@@ -1322,7 +1336,7 @@ function renderYearPills() {
     });
     container.appendChild(allBtn);
 
-    // Botões para cada ano individual (2016 a 2026)
+    // Botões para cada ano individual da série histórica disponível
     availableYears.forEach(year => {
         const isSelected = selectedYears.includes(year) && selectedYears.length < availableYears.length;
         const pill = document.createElement("button");
@@ -1408,8 +1422,8 @@ function manualRefreshData() {
         return;
     }
     lastManualRefresh = now;
-    // Limpa cache dos anos selecionados e de 2026 para forçar leitura em tempo real
-    delete yearRecordsCache['2026'];
+    // Limpa cache dos anos selecionados e do ano mais recente para forçar leitura em tempo real
+    delete yearRecordsCache[LATEST_YEAR];
     selectedYears.forEach(y => delete yearRecordsCache[y]);
     loadActiveYearsData();
 }
@@ -1423,8 +1437,8 @@ async function loadActiveYearsData() {
 
     const isAllYears = (selectedYears.length === 0 || selectedYears.length === availableYears.length);
     const yearsForViews = isAllYears ? [...ALL_YEARS] : selectedYears;
-    // Garante que o ano corrente do Diagrama (2026) esteja sempre atualizado em cache
-    const yearsToFetch = isAllYears ? [...ALL_YEARS] : [...new Set([...yearsForViews, "2026"])];
+    // Garante que o ano corrente do Diagrama esteja sempre atualizado em cache
+    const yearsToFetch = isAllYears ? [...ALL_YEARS] : [...new Set([...yearsForViews, LATEST_YEAR])];
 
     const promises = yearsToFetch.map(year => fetchYearData(year));
 
@@ -1434,19 +1448,21 @@ async function loadActiveYearsData() {
 
         results.forEach((res, idx) => {
             const year = yearsToFetch[idx];
-            if (res.status === 'fulfilled' && res.value && res.value.length > 0) {
+            if (res.status === 'fulfilled' && Array.isArray(res.value)) {
                 yearRecordsCache[year] = res.value;
             }
         });
 
+        let hasLoadedSelectedYear = false;
         // Junta os registros dos anos selecionados para os KPIs e gráficos
         yearsForViews.forEach(year => {
-            if (yearRecordsCache[year]) {
+            if (Array.isArray(yearRecordsCache[year])) {
+                hasLoadedSelectedYear = true;
                 allRecords = allRecords.concat(yearRecordsCache[year]);
             }
         });
 
-        if (allRecords.length > 0) {
+        if (allRecords.length > 0 || hasLoadedSelectedYear) {
             processCombinedDataset(allRecords);
         } else {
             handleConnectionFailure("Não foi possível carregar os registros dos anos selecionados.");
@@ -1458,7 +1474,7 @@ async function loadActiveYearsData() {
 }
 
 async function fetchYearData(year) {
-    if (yearRecordsCache[year] && yearRecordsCache[year].length > 0) {
+    if (Array.isArray(yearRecordsCache[year])) {
         return yearRecordsCache[year];
     }
 
@@ -1470,8 +1486,9 @@ async function fetchYearData(year) {
             if (resLocal.ok) {
                 const textLocal = await resLocal.text();
                 if (textLocal && textLocal.trim().length > 20 && !textLocal.trim().startsWith("<!DOCTYPE")) {
+                    const hasCsvHeader = /^\s*ID_NOTIF\s*,/i.test(textLocal) || /DATA_NOTIF/i.test(textLocal.slice(0, 250));
                     const records = parseCSVIntoRecords(textLocal, year);
-                    if (records && records.length > 0) {
+                    if (records && (records.length > 0 || hasCsvHeader)) {
                         yearRecordsCache[year] = records;
                         return records;
                     }
@@ -1490,7 +1507,7 @@ async function fetchYearData(year) {
             const contentType = res.headers.get("content-type") || "";
             if (contentType.includes("application/json")) {
                 const json = await res.json();
-                if (Array.isArray(json) && json.length > 0) {
+                if (Array.isArray(json)) {
                     yearRecordsCache[year] = json;
                     return json;
                 }
@@ -1509,7 +1526,7 @@ async function fetchYearData(year) {
         console.warn(`API Vercel (/api/dados) falhou para o ano ${year}:`, e);
     }
 
-    return [];
+    return null;
 }
 function formatDisplayDate(dateStr) {
     if (!dateStr) return "-";
@@ -3190,9 +3207,10 @@ function populateOvitrampasCycleSelect() {
     });
 
     // Opções especiais de consolidação
+    const oviAno = (ovitrampasData && ovitrampasData.metadata && ovitrampasData.metadata.ano) ? ovitrampasData.metadata.ano : 2026;
     const optTotal = document.createElement("option");
     optTotal.value = 'total';
-    optTotal.textContent = 'Total Acumulado no Ano (2026)';
+    optTotal.textContent = `Total Acumulado no Ano (${oviAno})`;
     select.appendChild(optTotal);
 
     const optMedia = document.createElement("option");
@@ -3285,13 +3303,14 @@ function renderOvitrampasLayer() {
     let maxEggs = -1;
     let maxPe = null;
 
+    const oviAno = (ovitrampasData && ovitrampasData.metadata && ovitrampasData.metadata.ano) ? ovitrampasData.metadata.ano : 2026;
     ovitrampasData.pes.forEach((pe) => {
         let eggVal = null;
         let cycleLabel = 'Ciclo';
 
         if (currentOvitrampaCycle === 'total') {
             eggVal = pe.total_ovos_ano;
-            cycleLabel = 'Total Acumulado (2026)';
+            cycleLabel = `Total Acumulado (${oviAno})`;
         } else if (currentOvitrampaCycle === 'media') {
             eggVal = pe.media_ovos;
             cycleLabel = 'Média por Leitura';
@@ -3376,7 +3395,7 @@ function renderOvitrampasLayer() {
                         <strong style="font-size:1.05rem; color:${colorInfo.strokeColor};">${eggDisplay} ovos</strong>
                     </div>
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px; font-size:0.72rem; color:var(--muted);">
-                        <span>Acumulado 2026: <strong>${pe.total_ovos_ano.toLocaleString('pt-BR')}</strong></span>
+                        <span>Acumulado ${escapeHtml(String(oviAno))}: <strong>${pe.total_ovos_ano.toLocaleString('pt-BR')}</strong></span>
                         <span>Média/leitura: <strong>${pe.media_ovos}</strong></span>
                     </div>
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-top:2px; font-size:0.72rem; color:var(--muted);">
